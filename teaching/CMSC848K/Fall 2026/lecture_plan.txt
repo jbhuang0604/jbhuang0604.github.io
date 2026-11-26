@@ -1,0 +1,148 @@
+CMSC848K — Multimodal Foundation Models
+Fall 2026 lecture plan
+
+Each entry maps to one Tuesday or Thursday meeting.
+Titles and topics follow the lecture decks in Dropbox.
+
+MODULE 01 — Transformer foundations
+
+L01 | Tue, Sep 1 | Introduction
+  - Course logistics
+  - What a foundation model is
+  - Applications across text, image, video, 3D, and audio
+  Slides: Lec_01_Introduction.pptx
+L02 | Thu, Sep 3 | Transformers
+  - Tokenization
+  - Self-attention
+  - Sequence-to-sequence architecture
+  Slides: Lec_02_Transformer.pptx
+L03 | Tue, Sep 8 | Positional encoding
+  - Absolute positional encoding
+  - Relative position
+  - Rotary position embeddings
+  Slides: Lec_03_PositionalEncoding.pptx
+L04 | Thu, Sep 10 | Efficient attention
+  - Key-value cache
+  - Multi-head attention
+  - Multi-query and grouped-query attention
+  - Multi-head latent attention
+  - DeepSeek sparse attention
+  Slides: Lec_04_EfficientAttention.pptx
+L05 | Tue, Sep 15 | Flash Attention
+  - Tiling
+  - Online softmax
+  - Long sequences
+  Slides: Lec_05_FlashAttention.pptx
+L06 | Thu, Sep 17 | Linear attention
+  - Linear attention
+  - DeltaNet
+  - Chunkwise parallel form
+  Slides: Lec_06_LinearAttention.pptx
+L07 | Tue, Sep 22 | Mixture of experts
+  - Expert capacity
+  - Load balancing
+  - Router stability
+  Slides: Lec_07_MixtureOfExperts_1.pptx
+L08 | Thu, Sep 24 | Residual connections
+  - Residual connections
+  - Attention residuals
+  Slides: Lec_08_MixtureOfExperts_2.pptx
+L09 | Tue, Sep 29 | Hyper-connections
+  - Hyper-connections
+  - Attention residuals
+  Slides: Lec_09_Residuals.pptx
+M1 | Thu, Oct 1 | Midterm 1 — in-class exam
+
+MODULE 02 — Training and serving
+
+L10 | Tue, Oct 6 | Pretraining
+  - Activations
+  - Next-token prediction
+  - Scaling from GPT-1 to GPT-3
+  Slides: Lec_10_FoundationModelTraining_1.pptx
+L11 | Thu, Oct 8 | Parameter-efficient fine-tuning
+  - LoRA and LoRA+
+  - QLoRA
+  - VeRA and DoRA
+  Slides: Lec_11_FoundationModelTraining_2.pptx
+— | Tue, Oct 13 | Fall break
+L12 | Thu, Oct 15 | Post-training
+  - Policy gradient
+  - Proximal policy optimization
+  - Group relative policy optimization
+  Slides: Lec_12_FoundationModelTraining_3.pptx
+L13 | Tue, Oct 20 | Efficient training
+  - Mixed precision
+  - Data parallelism and all-reduce
+  - ZeRO and FSDP
+  Slides: Lec_13_EfficientTraining.pptx
+L14 | Thu, Oct 22 | Large-scale distributed training
+  - Tensor parallelism
+  - Context parallelism
+  - Pipeline parallelism
+  Slides: Lec_14_Large-scaleDistributedTraining 1.pptx
+L15 | Tue, Oct 27 | 5D parallelism
+  - Expert parallelism
+  - Combining the parallelisms
+  - A training recipe
+  Slides: Lec_15_Large-scaleDistributedTraining  2.pptx
+L16 | Thu, Oct 29 | Foundation model serving
+  - Prefill and decode
+  - Continuous batching
+  - KV-cache memory
+  Slides: Lec_16_FoundationModelServing 1.pptx
+L17 | Tue, Nov 3 | Foundation model serving
+  - Prefix caching
+  - Speculative decoding
+  - Structured outputs
+  - Multi-GPU serving
+  Slides: Lec_17_FoundationModelServing 2.pptx
+M2 | Thu, Nov 5 | Midterm 2 — in-class exam
+
+MODULE 03 — Vision and generative models
+
+L18 | Tue, Nov 10 | Vision foundation models
+  - Autoregressive vision models
+  - Rejection sampling
+  - CLIP, FLIP, and SigLIP
+  Slides: Lec_18_VisionFoundationModels 1.pptx
+L19 | Thu, Nov 12 | Vision foundation models
+  - Contrastive learning
+  - Distillation
+  - JEPA
+  Slides: Lec_19_VisionFoundationModels 2.pptx
+L20 | Tue, Nov 17 | Diffusion
+  - Variational autoencoders
+  - Evidence lower bound
+  - Denoising diffusion
+  Slides: Lec_20_GenerativeModels 1.pptx
+L21 | Thu, Nov 19 | Latent diffusion
+  - Classifier-free guidance
+  - Latent diffusion
+  - Consistency models
+  Slides: Lec_21_GenerativeModels 2.pptx
+L22 | Tue, Nov 24 | Flow matching
+  - Flow matching
+  - MeanFlow
+  - Efficient sampling
+  Slides: Lec_22_GenerativeModels 3.pptx
+
+MODULE 04 — Applications
+
+— | Nov 25–29 | Thanksgiving recess
+L23 | Tue, Dec 1 | Agentic AI
+  - Planning and orchestration
+  - Memory and state
+  - Tracing, evaluations, and guardrails
+M3 | Thu, Dec 3 | Midterm 3 — in-class exam
+L24 | Tue, Dec 8 | Applications — video & audio
+  - Multimodal models for video
+  - Multimodal models for audio
+L25 | Thu, Dec 10 | Applications — 3D
+  - Multimodal models for 3D understanding
+  - 3D creation
+
+CALENDAR MARKERS
+
+Nov 25–29, 2026 | Thanksgiving recess
+Oct 1, Nov 5, Dec 3, 2026 | Midterms 1–3 — in-class exams
