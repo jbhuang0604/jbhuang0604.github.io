@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Awesome Tips · Jia-Bin Huang</title>
+<meta name="description" content="A curated list of tips on research, writing, presentations, careers and more, by Jia-Bin Huang." />
+<link rel="icon" href="images/jbhuang.jpg" />
+<script>
+  // Set theme before paint: saved choice, else the OS preference.
+  (function () {
+    var t = localStorage.getItem("theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f5f6f8;
+  --card: #ffffff;
+  --text: #1c1d21;
+  --muted: #5d6270;
+  --line: #e4e6eb;
+  --accent: #224b8d;
+  --accent-soft: rgba(34, 75, 141, 0.08);
+  --link: #1f56b5;
+  --award: #b4531f;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06);
+  --radius: 14px;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --maxw: 1680px;
+  --gutter: clamp(16px, 4vw, 48px);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0d0e11;
+  --bg-soft: #15171c;
+  --card: #16181d;
+  --text: #e8e9ec;
+  --muted: #9aa0ad;
+  --line: #262931;
+  --accent: #8fb3ff;
+  --accent-soft: rgba(143, 179, 255, 0.1);
+  --link: #8fb3ff;
+  --award: #f0a46c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .25s, color .25s;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+img, video, iframe { max-width: 100%; display: block; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter);
+  height: 60px; display: flex; align-items: center; gap: 24px;
+}
+.brand { font-weight: 700; font-size: 17px; color: var(--text); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  color: var(--muted); font-size: 14px; padding: 6px 12px; border-radius: 999px;
+  white-space: nowrap; transition: color .15s, background .15s;
+}
+.nav a:hover { color: var(--text); background: var(--bg-soft); text-decoration: none; }
+.nav a.active { color: var(--accent); background: var(--accent-soft); }
+.theme-toggle {
+  flex: none; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--text);
+  display: grid; place-items: center; cursor: pointer; transition: transform .2s, background .2s;
+}
+.theme-toggle:hover { transform: rotate(-15deg); background: var(--bg-soft); }
+.theme-toggle svg { width: 18px; height: 18px; }
+[data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
+
+/* ---------- layout ---------- */
+main { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: 56px 0 8px; }
+.section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.section-head h2 { font-size: 28px; font-weight: 700; }
+.section-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.section-body > h3 { font-size: 18px; margin: 28px 0 12px; color: var(--text); }
+.section-body > h3:first-child { margin-top: 0; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid; grid-template-columns: 220px 1fr minmax(320px, 460px); gap: 40px; align-items: center;
+  padding: 56px 0 24px;
+}
+.hero-video { margin: 0; }
+.hero-video iframe, .hero-video .yt {
+  width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: var(--radius);
+  box-shadow: var(--shadow); background: var(--bg-soft); display: block;
+}
+.hero-video figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+/* medium screens: video drops under the intro, full width */
+@media (max-width: 1180px) {
+  .hero { grid-template-columns: 220px 1fr; }
+  .hero-video { grid-column: 1 / -1; max-width: 720px; }
+}
+.avatar {
+  width: 220px; height: 220px; object-fit: cover; border-radius: 24px;
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+.hero h1 { font-size: clamp(34px, 5vw, 48px); font-weight: 700; letter-spacing: -0.02em; }
+.hero .role { margin: 8px 0 0; color: var(--muted); font-size: 17px; }
+.hero .role b { color: var(--text); }
+.hero .lead { font-size: 19px; margin: 16px 0 8px; max-width: 640px; }
+.hero .email { margin: 0 0 18px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chips-label { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 4px; }
+.chip {
+  font-size: 14px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--text);
+  transition: border-color .15s, color .15s, transform .15s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+
+/* ---------- lists & cards ---------- */
+ul.clean { list-style: none; padding: 0; margin: 0; }
+ul.clean > li { position: relative; padding: 6px 0 6px 18px; }
+ul.clean > li::before {
+  content: ""; position: absolute; left: 2px; top: 17px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .6;
+}
+ul.clean p, .callout p { margin: 0; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 20px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 24px; box-shadow: var(--shadow);
+}
+.card h3 { font-size: 17px; margin-bottom: 10px; }
+.card h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 4px; }
+.card ul.clean > li { font-size: 15px; }
+
+.callout {
+  margin: 32px 0 0; padding: 24px 28px; border-radius: var(--radius);
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.callout > ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.callout > ul > li > p { font-size: 16px; }
+.callout ul ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
+.callout ul ul li { margin: 4px 0; }
+
+/* ---------- people ---------- */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+.person { text-align: center; }
+.person img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20%;
+  box-shadow: var(--shadow); transition: transform .25s;
+}
+.person:hover img { transform: translateY(-4px); }
+.person-name { margin-top: 12px; font-size: 15px; }
+.person-name a { color: var(--text); }
+.person .note { display: block; font-size: 13px; color: var(--muted); }
+
+/* ---------- publications ---------- */
+.pub-tools {
+  position: sticky; top: 60px; z-index: 10; display: flex; gap: 12px; align-items: center;
+  padding: 12px 0; background: var(--bg); margin-bottom: 8px;
+}
+#pub-search {
+  flex: 1; font: inherit; font-size: 15px; color: var(--text);
+  padding: 11px 16px 11px 40px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg-soft) no-repeat 14px center / 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+}
+#pub-search:focus { outline: none; border-color: var(--accent); background-color: var(--card); }
+#pub-count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+/* columns follow the window width: 1 on phones, 2 on tablets, 3-5 on desktops */
+.pubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.pub {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 12px 12px 18px; border-radius: var(--radius); background: var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+  transition: transform .2s, border-color .2s;
+}
+.pub:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.pub-body { padding: 0 6px; }
+.pub[hidden] { display: none; }
+/* fixed 16:9 frame: lazy media can't shift the layout (keeps nav jumps accurate) */
+.pub-media { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--bg-soft); }
+.pub-media > * { width: 100%; height: 100%; border: 0; }
+.pub-media img, .pub-media video { object-fit: contain; }
+/* YouTube click-to-play: thumbnail until clicked, then the real player */
+.yt { position: relative; padding: 0; border: 0; cursor: pointer; overflow: hidden; background: #000; display: block; width: 100%; }
+.yt img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%, -50%);
+  border-radius: 14px; background: rgba(23, 23, 23, .8); transition: background .2s; }
+.yt-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.yt:hover .yt-play, .yt:focus-visible .yt-play { background: #f00; }
+.pub-body p { margin: 0; color: var(--muted); font-size: 15px; }
+.pub-body p > b:first-child + br { display: none; }
+.pub-body p > b:first-child { display: block; color: var(--text); font-size: 16px; line-height: 1.35; margin-bottom: 6px; }
+.pub-body p a:not(.pill) { color: var(--muted); }
+.pub-body p a:not(.pill):hover { color: var(--link); }
+.pub-body i { display: inline-block; margin-top: 6px; color: var(--accent); font-style: normal; font-weight: 600; font-size: 14px; }
+.pub-body p + p { margin-top: 8px; color: var(--award); font-size: 14px; }
+.pub-body p + p a { color: var(--award) !important; }
+.pub-body p + p b::before { content: "\2605  "; }
+a.pill {
+  display: inline-block; margin: 8px 4px 0 0; padding: 3px 11px; font-size: 13px;
+  border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: var(--card);
+  transition: border-color .15s, color .15s;
+}
+a.pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pub-body br + a.pill, .pub-body p > a.pill:first-of-type { margin-left: 0; }
+mark { background: color-mix(in srgb, #ffd54a 55%, transparent); color: inherit; border-radius: 2px; }
+.empty { color: var(--muted); padding: 24px 0; display: none; }
+.tag-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+button.tag {
+  font: inherit; font-size: 13px; cursor: pointer; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--muted);
+  transition: color .15s, border-color .15s, background .15s;
+}
+button.tag:hover { color: var(--accent); border-color: var(--accent); }
+button.tag.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tag-bar .n { opacity: .7; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.pub .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pub .tags button.tag { font-size: 12px; padding: 2px 10px; }
+
+/* ---------- timeline ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 10px 0 10px 24px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 17px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+}
+.timeline time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.timeline.collapsible:not(.open) li.more { display: none; }
+.show-more {
+  margin: 12px 0 0 24px; font: inherit; font-size: 14px; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text);
+}
+.show-more:hover { border-color: var(--accent); color: var(--accent); }
+.timeline a.pill { margin-top: 0; }
+
+/* ---------- footer & misc ---------- */
+.footer {
+  max-width: var(--maxw); margin: 64px auto 0; padding: 28px var(--gutter) 40px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer p { margin: 0; }
+.footer img { opacity: .6; }
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--text); box-shadow: var(--shadow);
+  cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; font-size: 18px;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-2px); }
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 680px) {
+  html { scroll-padding-top: 110px; }
+  .topbar-inner { height: auto; flex-wrap: wrap; padding: 10px 16px 0; gap: 8px; }
+  .brand { order: 1; }
+  .theme-toggle { order: 2; margin-left: auto; width: 34px; height: 34px; }
+  .nav { order: 3; width: 100%; margin: 0 -16px; padding: 4px 12px 8px; }
+  .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 32px; text-align: left; }
+  .avatar { width: 140px; height: 140px; border-radius: 20px; }
+  .hero .lead { font-size: 17px; }
+  .section { padding-top: 40px; }
+  .section-head h2 { font-size: 24px; }
+  .pub-tools { top: 96px; }
+  .people { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .timeline li { grid-template-columns: 1fr; gap: 0; }
+  .card { padding: 18px; }
+  .callout { padding: 18px; }
+  .footer { flex-direction: column; gap: 12px; }
+}
+
+/* ---------- awesome tips ---------- */
+.tips-hero {
+  position: relative; overflow: hidden; margin: 28px 0 8px; padding: 64px 48px; min-height: 380px;
+  border: 1px solid var(--line); border-radius: 24px; display: flex; align-items: center;
+  background:
+    radial-gradient(600px 300px at 85% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    radial-gradient(500px 300px at 60% 110%, hsl(330 80% 60% / .14), transparent 70%),
+    var(--card);
+}
+.tips-hero::before {  /* faint dot grid */
+  content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px;
+}
+.hero-copy { position: relative; z-index: 2; max-width: 520px; }
+.tips-hero .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.tips-hero h1 { font-size: clamp(38px, 5.4vw, 60px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; margin-top: 10px; }
+.tips-hero h1 span { background: linear-gradient(90deg, var(--accent), hsl(330 75% 58%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tips-hero p { font-size: 18px; color: var(--muted); margin: 14px 0 20px; }
+.surprise {
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 9px 18px; border-radius: 999px; border: 0;
+  background: var(--text); color: var(--bg); margin-right: 6px; transition: transform .15s;
+}
+.surprise:hover { transform: translateY(-2px); }
+.wall {
+  position: absolute; z-index: 1; top: 50%; right: -6%; width: 58%; display: flex; flex-direction: column; gap: 12px;
+  transform: translate(calc(var(--mx, 0) * -18px), calc(-50% + var(--my, 0) * -12px)) rotate(-8deg);
+  transition: transform .4s ease-out;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent);
+}
+.wall-row { display: flex; gap: 10px; width: max-content; animation: wall var(--dur) linear infinite; }
+.wall-row:nth-child(even) { animation-direction: reverse; }
+.wall:hover .wall-row { animation-play-state: paused; }
+@keyframes wall { to { transform: translateX(-50%); } }
+.pill {
+  font: inherit; font-size: 13px; white-space: nowrap; max-width: 300px; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+  padding: 8px 15px; border-radius: 999px; color: var(--text);
+  border: 1px solid hsl(var(--h) 70% 50% / .35); background: color-mix(in srgb, hsl(var(--h) 85% 55%) 12%, var(--card));
+  transition: transform .15s, background .15s, box-shadow .15s;
+}
+.pill:hover, .pill:focus-visible { transform: translateY(-3px) scale(1.04); background: color-mix(in srgb, hsl(var(--h) 85% 55%) 28%, var(--card)); box-shadow: 0 8px 24px hsl(var(--h) 70% 40% / .25); outline: none; }
+.tag-bar .tag:not(.active) { box-shadow: inset 3px 0 0 hsl(var(--h, 0) 70% 55% / .8); }
+.tip.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0%, 30% { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); } }
+@media (max-width: 1100px) {
+  .tips-hero { flex-direction: column; align-items: stretch; padding: 40px 24px 28px; min-height: 0; }
+  .wall { position: relative; top: auto; right: auto; width: auto; margin: 28px -24px 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-row { animation: none; }
+  .wall { transform: translateY(-50%) rotate(-8deg); }
+}
+.tips-hero .chips a { display: inline-flex; gap: 6px; align-items: center; }
+.tools { position: sticky; top: 60px; z-index: 10; background: var(--bg); padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
+.tools .row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.tools input {
+  flex: 1; font: inherit; font-size: 15px; color: var(--text); padding: 11px 16px 11px 40px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg-soft) no-repeat 14px center / 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+}
+.tools input:focus { outline: none; border-color: var(--accent); background-color: var(--card); }
+#tip-count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.tag-bar { margin: 0; }
+.tip-section { padding: 40px 0 0; }
+.tip-section[hidden] { display: none; }
+.section-head .count { order: 2; font-size: 14px; color: var(--muted); }
+.section-head::after { order: 3; }
+.tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.tip {
+  display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .2s, border-color .2s;
+}
+.tip:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.tip[hidden] { display: none; }
+.tip h3 { font-size: 17px; line-height: 1.35; flex: 1; }
+.tip h3 a { color: var(--text); }
+.kind { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.kind svg { width: 14px; height: 14px; }
+.kind-article { color: var(--accent); }
+.tip-open {
+  font: inherit; font-size: 13px; cursor: pointer; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--text); transition: border-color .15s, color .15s;
+}
+.tip-open:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.empty { color: var(--muted); padding: 40px 0; display: none; }
+
+/* reader dialog */
+dialog.reader {
+  width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line);
+  border-radius: 18px; background: var(--bg); color: var(--text); box-shadow: 0 24px 80px rgba(0,0,0,.35);
+}
+dialog.reader::backdrop { background: rgba(10, 12, 16, .55); backdrop-filter: blur(4px); }
+.reader-head {
+  position: sticky; top: 0; z-index: 1; display: flex; gap: 12px; align-items: center; padding: 16px 20px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.reader-head h2 { font-size: 18px; flex: 1; }
+.reader-head a { font-size: 14px; white-space: nowrap; }
+.reader-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font-size: 18px; }
+.reader-body { padding: 20px 24px 28px; }
+.reader-body .loading { color: var(--muted); }
+.reader-body .twitter-tweet, .reader-body iframe { margin: 0 auto !important; }
+.reader-body .more { text-align: center; margin-top: 16px; font-size: 14px; }
+.prose { font-size: 16px; line-height: 1.7; }
+.prose h2 { font-size: 21px; margin: 28px 0 8px; }
+.prose h3 { font-size: 18px; margin: 22px 0 6px; }
+.prose img, .prose video { max-width: 100%; height: auto; border-radius: 10px; margin: 12px 0; border: 1px solid var(--line); }
+.prose blockquote { margin: 12px 0; padding: 4px 16px; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose code { background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+@media (max-width: 680px) { .tools { top: 96px; } .reader-body { padding: 16px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">Jia-Bin Huang</a>
+    <nav class="nav" aria-label="Site">
+      <a href="./">Home</a>
+      <a href="#top" class="active">Awesome Tips</a>
+      <a href="https://github.com/jbhuang0604/awesome-tips" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+<section class="tips-hero">
+  <div class="hero-copy">
+  <div class="eyebrow">76 tips &middot; 10 topics</div>
+  <h1>Awesome <span>Tips</span></h1>
+  <p>A curated list of tips on doing research, writing, presenting, and building a career, from threads and articles.</p>
+  <div class="chips"><button type="button" class="surprise">&#127922; Surprise me</button>
+    <a class="chip" href="https://github.com/jbhuang0604/awesome-tips" target="_blank" rel="noopener">&#9733; Star on GitHub</a>
+    <a class="chip" href="https://x.com/jbhuang0604" target="_blank" rel="noopener">Follow on X</a>
+    <a class="chip" href="https://www.youtube.com/channel/UCkQS_dP6GJTmYnMlox-YiKQ" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  </div>
+  <div class="wall" aria-label="All tips"><div class="wall-row" style="--dur:70s"><button type="button" class="pill" data-tip="1" style="--h:210" title="Doing Research">How to make steady research progress?</button><button type="button" class="pill" data-tip="5" style="--h:210" title="Doing Research">How to keep track of literature?</button><button type="button" class="pill" data-tip="9" style="--h:210" title="Doing Research">How to Drive Your Research Forward</button><button type="button" class="pill" data-tip="13" style="--h:246" title="Working with your mentors">How to work with my mentors effectively?</button><button type="button" class="pill" data-tip="17" style="--h:282" title="Writing">How to write the Introduction?</button><button type="button" class="pill" data-tip="21" style="--h:282" title="Writing">How to write clear and concise sentences?</button><button type="button" class="pill" data-tip="25" style="--h:282" title="Writing">How to prepare journal response letter?</button><button type="button" class="pill" data-tip="29" style="--h:318" title="Presentation">How to end a presentation?</button><button type="button" class="pill" data-tip="33" style="--h:318" title="Presentation">How to organize your talk?</button><button type="button" class="pill" data-tip="37" style="--h:354" title="Poster Presentation">How to make a research poster?</button><button type="button" class="pill" data-tip="41" style="--h:30" title="Communication">How to disseminate your research?</button><button type="button" class="pill" data-tip="45" style="--h:30" title="Communication">How to communicate clearly?</button><button type="button" class="pill" data-tip="49" style="--h:66" title="Career">How to prepare your Curriculum Vitae?</button><button type="button" class="pill" data-tip="53" style="--h:66" title="Career">How to prepare for a graduate school interview?</button><button type="button" class="pill" data-tip="57" style="--h:66" title="Career">How to survive the first year of PhD?</button><button type="button" class="pill" data-tip="61" style="--h:66" title="Career">Fantastic Faculty Jobs and How to Get Them?</button><button type="button" class="pill" data-tip="65" style="--h:66" title="Career">How to get people to know you?</button><button type="button" class="pill" data-tip="69" style="--h:102" title="Productivity">How to develop a productive routine?</button><button type="button" class="pill" data-tip="73" style="--h:138" title="Networking">How to network in a virtual conference?</button><button type="button" class="pill" data-tip="1" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to make steady research progress?</button><button type="button" class="pill" data-tip="5" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to keep track of literature?</button><button type="button" class="pill" data-tip="9" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to Drive Your Research Forward</button><button type="button" class="pill" data-tip="13" style="--h:246" title="Working with your mentors" tabindex="-1" aria-hidden="true">How to work with my mentors effectively?</button><button type="button" class="pill" data-tip="17" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to write the Introduction?</button><button type="button" class="pill" data-tip="21" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to write clear and concise sentences?</button><button type="button" class="pill" data-tip="25" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to prepare journal response letter?</button><button type="button" class="pill" data-tip="29" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to end a presentation?</button><button type="button" class="pill" data-tip="33" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to organize your talk?</button><button type="button" class="pill" data-tip="37" style="--h:354" title="Poster Presentation" tabindex="-1" aria-hidden="true">How to make a research poster?</button><button type="button" class="pill" data-tip="41" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to disseminate your research?</button><button type="button" class="pill" data-tip="45" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to communicate clearly?</button><button type="button" class="pill" data-tip="49" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to prepare your Curriculum Vitae?</button><button type="button" class="pill" data-tip="53" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to prepare for a graduate school interview?</button><button type="button" class="pill" data-tip="57" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to survive the first year of PhD?</button><button type="button" class="pill" data-tip="61" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">Fantastic Faculty Jobs and How to Get Them?</button><button type="button" class="pill" data-tip="65" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to get people to know you?</button><button type="button" class="pill" data-tip="69" style="--h:102" title="Productivity" tabindex="-1" aria-hidden="true">How to develop a productive routine?</button><button type="button" class="pill" data-tip="73" style="--h:138" title="Networking" tabindex="-1" aria-hidden="true">How to network in a virtual conference?</button></div><div class="wall-row" style="--dur:82s"><button type="button" class="pill" data-tip="2" style="--h:210" title="Doing Research">How to do experiments?</button><button type="button" class="pill" data-tip="6" style="--h:210" title="Doing Research">How to come up with research ideas?</button><button type="button" class="pill" data-tip="10" style="--h:210" title="Doing Research">How to Get Citations?</button><button type="button" class="pill" data-tip="14" style="--h:246" title="Working with your mentors">How to work with your advisor?</button><button type="button" class="pill" data-tip="18" style="--h:282" title="Writing">How to write the Related Work?</button><button type="button" class="pill" data-tip="22" style="--h:282" title="Writing">How to draw an overview figure?</button><button type="button" class="pill" data-tip="26" style="--h:282" title="Writing">How to prepare supplementary material?</button><button type="button" class="pill" data-tip="30" style="--h:318" title="Presentation">How to handle questions in a presentation?</button><button type="button" class="pill" data-tip="34" style="--h:318" title="Presentation">How to design your presentation?</button><button type="button" class="pill" data-tip="38" style="--h:354" title="Poster Presentation">How to present a poster at a conference?</button><button type="button" class="pill" data-tip="42" style="--h:30" title="Communication">How to ask research questions?</button><button type="button" class="pill" data-tip="46" style="--h:30" title="Communication">How to set up a good calendar invite?</button><button type="button" class="pill" data-tip="50" style="--h:66" title="Career">How to find a research internship?</button><button type="button" class="pill" data-tip="54" style="--h:66" title="Career">How to improve graduate application after submission?</button><button type="button" class="pill" data-tip="58" style="--h:66" title="Career">How to prepare a phone interview for faculty positions?</button><button type="button" class="pill" data-tip="62" style="--h:66" title="Career">How to find a good PhD advisor?</button><button type="button" class="pill" data-tip="66" style="--h:66" title="Career">How to schedule your defense?</button><button type="button" class="pill" data-tip="70" style="--h:102" title="Productivity">How to multitask?</button><button type="button" class="pill" data-tip="74" style="--h:138" title="Networking">How to write good cold emails?</button><button type="button" class="pill" data-tip="2" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to do experiments?</button><button type="button" class="pill" data-tip="6" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to come up with research ideas?</button><button type="button" class="pill" data-tip="10" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to Get Citations?</button><button type="button" class="pill" data-tip="14" style="--h:246" title="Working with your mentors" tabindex="-1" aria-hidden="true">How to work with your advisor?</button><button type="button" class="pill" data-tip="18" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to write the Related Work?</button><button type="button" class="pill" data-tip="22" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to draw an overview figure?</button><button type="button" class="pill" data-tip="26" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to prepare supplementary material?</button><button type="button" class="pill" data-tip="30" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to handle questions in a presentation?</button><button type="button" class="pill" data-tip="34" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to design your presentation?</button><button type="button" class="pill" data-tip="38" style="--h:354" title="Poster Presentation" tabindex="-1" aria-hidden="true">How to present a poster at a conference?</button><button type="button" class="pill" data-tip="42" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to ask research questions?</button><button type="button" class="pill" data-tip="46" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to set up a good calendar invite?</button><button type="button" class="pill" data-tip="50" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to find a research internship?</button><button type="button" class="pill" data-tip="54" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to improve graduate application after submission?</button><button type="button" class="pill" data-tip="58" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to prepare a phone interview for faculty positions?</button><button type="button" class="pill" data-tip="62" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to find a good PhD advisor?</button><button type="button" class="pill" data-tip="66" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to schedule your defense?</button><button type="button" class="pill" data-tip="70" style="--h:102" title="Productivity" tabindex="-1" aria-hidden="true">How to multitask?</button><button type="button" class="pill" data-tip="74" style="--h:138" title="Networking" tabindex="-1" aria-hidden="true">How to write good cold emails?</button></div><div class="wall-row" style="--dur:94s"><button type="button" class="pill" data-tip="3" style="--h:210" title="Doing Research">How to get unstuck?</button><button type="button" class="pill" data-tip="7" style="--h:210" title="Doing Research">How to cope with paper rejection?</button><button type="button" class="pill" data-tip="11" style="--h:246" title="Working with your mentors">How to share progress with your mentors/collaborators?</button><button type="button" class="pill" data-tip="15" style="--h:246" title="Working with your mentors">How to work with a busy advisor?</button><button type="button" class="pill" data-tip="19" style="--h:282" title="Writing">How to write papers that are easy to read?</button><button type="button" class="pill" data-tip="23" style="--h:282" title="Writing">How to create a good table?</button><button type="button" class="pill" data-tip="27" style="--h:282" title="Writing">How to cite papers?</button><button type="button" class="pill" data-tip="31" style="--h:318" title="Presentation">How to present a line plot?</button><button type="button" class="pill" data-tip="35" style="--h:318" title="Presentation">How to avoid common mistakes in your presentation?</button><button type="button" class="pill" data-tip="39" style="--h:354" title="Poster Presentation">How to revise an academic poster?</button><button type="button" class="pill" data-tip="43" style="--h:30" title="Communication">How to make a research poster?</button><button type="button" class="pill" data-tip="47" style="--h:30" title="Communication">How to get remembered?</button><button type="button" class="pill" data-tip="51" style="--h:66" title="Career">How to intern?</button><button type="button" class="pill" data-tip="55" style="--h:66" title="Career">How do I maximize my chance for PhD programs?</button><button type="button" class="pill" data-tip="59" style="--h:66" title="Career">How to get a tenure-track faculty job?</button><button type="button" class="pill" data-tip="63" style="--h:66" title="Career">How to write an email to a potential advisor?</button><button type="button" class="pill" data-tip="67" style="--h:102" title="Productivity">How to manage your time?</button><button type="button" class="pill" data-tip="71" style="--h:102" title="Productivity">How to know when to stop working on a project?</button><button type="button" class="pill" data-tip="75" style="--h:138" title="Networking">How do I get professors to answer my emails?</button><button type="button" class="pill" data-tip="3" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to get unstuck?</button><button type="button" class="pill" data-tip="7" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to cope with paper rejection?</button><button type="button" class="pill" data-tip="11" style="--h:246" title="Working with your mentors" tabindex="-1" aria-hidden="true">How to share progress with your mentors/collaborators?</button><button type="button" class="pill" data-tip="15" style="--h:246" title="Working with your mentors" tabindex="-1" aria-hidden="true">How to work with a busy advisor?</button><button type="button" class="pill" data-tip="19" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to write papers that are easy to read?</button><button type="button" class="pill" data-tip="23" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to create a good table?</button><button type="button" class="pill" data-tip="27" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to cite papers?</button><button type="button" class="pill" data-tip="31" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to present a line plot?</button><button type="button" class="pill" data-tip="35" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to avoid common mistakes in your presentation?</button><button type="button" class="pill" data-tip="39" style="--h:354" title="Poster Presentation" tabindex="-1" aria-hidden="true">How to revise an academic poster?</button><button type="button" class="pill" data-tip="43" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to make a research poster?</button><button type="button" class="pill" data-tip="47" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to get remembered?</button><button type="button" class="pill" data-tip="51" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to intern?</button><button type="button" class="pill" data-tip="55" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How do I maximize my chance for PhD programs?</button><button type="button" class="pill" data-tip="59" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to get a tenure-track faculty job?</button><button type="button" class="pill" data-tip="63" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to write an email to a potential advisor?</button><button type="button" class="pill" data-tip="67" style="--h:102" title="Productivity" tabindex="-1" aria-hidden="true">How to manage your time?</button><button type="button" class="pill" data-tip="71" style="--h:102" title="Productivity" tabindex="-1" aria-hidden="true">How to know when to stop working on a project?</button><button type="button" class="pill" data-tip="75" style="--h:138" title="Networking" tabindex="-1" aria-hidden="true">How do I get professors to answer my emails?</button></div><div class="wall-row" style="--dur:106s"><button type="button" class="pill" data-tip="4" style="--h:210" title="Doing Research">How to decide what to work on?</button><button type="button" class="pill" data-tip="8" style="--h:210" title="Doing Research">The Road to Becoming an AI Ninja (guest lecture at Harvard University)</button><button type="button" class="pill" data-tip="12" style="--h:246" title="Working with your mentors">How to meet with your advisor?</button><button type="button" class="pill" data-tip="16" style="--h:246" title="Working with your mentors">How to work with your senior advisor?</button><button type="button" class="pill" data-tip="20" style="--h:282" title="Writing">How to write a paper that looks like a good one?</button><button type="button" class="pill" data-tip="24" style="--h:282" title="Writing">How to write math in a paper?</button><button type="button" class="pill" data-tip="28" style="--h:318" title="Presentation">How to start a presentation?</button><button type="button" class="pill" data-tip="32" style="--h:318" title="Presentation">How to prepare your presentation slides?</button><button type="button" class="pill" data-tip="36" style="--h:318" title="Presentation">How to structure your talk with a story?</button><button type="button" class="pill" data-tip="40" style="--h:30" title="Communication">How to present your work via videos?</button><button type="button" class="pill" data-tip="44" style="--h:30" title="Communication">How to improve asynchronous communication?</button><button type="button" class="pill" data-tip="48" style="--h:30" title="Communication">How to schedule a meeting?</button><button type="button" class="pill" data-tip="52" style="--h:66" title="Career">How to find research opportunities?</button><button type="button" class="pill" data-tip="56" style="--h:66" title="Career">How to ask for a letter of recommendation?</button><button type="button" class="pill" data-tip="60" style="--h:66" title="Career">How to email faculty as a prospective student?</button><button type="button" class="pill" data-tip="64" style="--h:66" title="Career">How to invite yourself to give a talk?</button><button type="button" class="pill" data-tip="68" style="--h:102" title="Productivity">How to be productive?</button><button type="button" class="pill" data-tip="72" style="--h:138" title="Networking">How to network in a in-person conference?</button><button type="button" class="pill" data-tip="76" style="--h:174" title="Financial">How to save for retirement as a graduate student (in the US)?</button><button type="button" class="pill" data-tip="4" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">How to decide what to work on?</button><button type="button" class="pill" data-tip="8" style="--h:210" title="Doing Research" tabindex="-1" aria-hidden="true">The Road to Becoming an AI Ninja (guest lecture at Harvard University)</button><button type="button" class="pill" data-tip="12" style="--h:246" title="Working with your mentors" tabindex="-1" aria-hidden="true">How to meet with your advisor?</button><button type="button" class="pill" data-tip="16" style="--h:246" title="Working with your mentors" tabindex="-1" aria-hidden="true">How to work with your senior advisor?</button><button type="button" class="pill" data-tip="20" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to write a paper that looks like a good one?</button><button type="button" class="pill" data-tip="24" style="--h:282" title="Writing" tabindex="-1" aria-hidden="true">How to write math in a paper?</button><button type="button" class="pill" data-tip="28" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to start a presentation?</button><button type="button" class="pill" data-tip="32" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to prepare your presentation slides?</button><button type="button" class="pill" data-tip="36" style="--h:318" title="Presentation" tabindex="-1" aria-hidden="true">How to structure your talk with a story?</button><button type="button" class="pill" data-tip="40" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to present your work via videos?</button><button type="button" class="pill" data-tip="44" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to improve asynchronous communication?</button><button type="button" class="pill" data-tip="48" style="--h:30" title="Communication" tabindex="-1" aria-hidden="true">How to schedule a meeting?</button><button type="button" class="pill" data-tip="52" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to find research opportunities?</button><button type="button" class="pill" data-tip="56" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to ask for a letter of recommendation?</button><button type="button" class="pill" data-tip="60" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to email faculty as a prospective student?</button><button type="button" class="pill" data-tip="64" style="--h:66" title="Career" tabindex="-1" aria-hidden="true">How to invite yourself to give a talk?</button><button type="button" class="pill" data-tip="68" style="--h:102" title="Productivity" tabindex="-1" aria-hidden="true">How to be productive?</button><button type="button" class="pill" data-tip="72" style="--h:138" title="Networking" tabindex="-1" aria-hidden="true">How to network in a in-person conference?</button><button type="button" class="pill" data-tip="76" style="--h:174" title="Financial" tabindex="-1" aria-hidden="true">How to save for retirement as a graduate student (in the US)?</button></div></div>
+</section>
+<div class="tools">
+  <div class="row"><input id="tip-search" type="search" placeholder="Search tips…" aria-label="Search tips" /><span id="tip-count"></span></div>
+  <div class="tag-bar" role="toolbar" aria-label="Filter by topic"><button type="button" class="tag active" data-cat="">All<span class="n">76</span></button><button type="button" class="tag" data-cat="doing-research" style="--h:210">Doing Research<span class="n">10</span></button><button type="button" class="tag" data-cat="working-with-your-mentors" style="--h:246">Working with your mentors<span class="n">6</span></button><button type="button" class="tag" data-cat="writing" style="--h:282">Writing<span class="n">11</span></button><button type="button" class="tag" data-cat="presentation" style="--h:318">Presentation<span class="n">9</span></button><button type="button" class="tag" data-cat="poster-presentation" style="--h:354">Poster Presentation<span class="n">3</span></button><button type="button" class="tag" data-cat="communication" style="--h:30">Communication<span class="n">9</span></button><button type="button" class="tag" data-cat="career" style="--h:66">Career<span class="n">18</span></button><button type="button" class="tag" data-cat="productivity" style="--h:102">Productivity<span class="n">5</span></button><button type="button" class="tag" data-cat="networking" style="--h:138">Networking<span class="n">4</span></button><button type="button" class="tag" data-cat="financial" style="--h:174">Financial<span class="n">1</span></button></div>
+</div>
+<section class="tip-section" id="doing-research" data-cat="doing-research"><div class="section-head"><h2>Doing Research</h2><span class="count">10</span></div><div class="tips"><article class="tip reveal" id="tip-1" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+  <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/steady-progress.md" target="_blank" rel="noopener">How to make steady research progress?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to make steady research progress?" data-article="steady-progress" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/steady-progress.md">Read article</button></div>
+</article><article class="tip reveal" id="tip-2" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1647098218172252160" target="_blank" rel="noopener">How to do experiments?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to do experiments?" data-id="1647098218172252160" data-url="https://x.com/jbhuang0604/status/1647098218172252160">Read thread</button></div>
+</article><article class="tip reveal" id="tip-3" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1717381151508054029" target="_blank" rel="noopener">How to get unstuck?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to get unstuck?" data-id="1717381151508054029" data-url="https://x.com/jbhuang0604/status/1717381151508054029">Read thread</button></div>
+</article><article class="tip reveal" id="tip-4" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1628521223838654464" target="_blank" rel="noopener">How to decide what to work on?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to decide what to work on?" data-id="1628521223838654464" data-url="https://x.com/jbhuang0604/status/1628521223838654464">Read thread</button></div>
+</article><article class="tip reveal" id="tip-5" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1426039195542360070" target="_blank" rel="noopener">How to keep track of literature?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to keep track of literature?" data-id="1426039195542360070" data-url="https://x.com/jbhuang0604/status/1426039195542360070">Read thread</button></div>
+</article><article class="tip reveal" id="tip-6" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1423499757591400448" target="_blank" rel="noopener">How to come up with research ideas?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to come up with research ideas?" data-id="1423499757591400448" data-url="https://x.com/jbhuang0604/status/1423499757591400448">Read thread</button></div>
+</article><article class="tip reveal" id="tip-7" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1443248831102136333" target="_blank" rel="noopener">How to cope with paper rejection?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to cope with paper rejection?" data-id="1443248831102136333" data-url="https://x.com/jbhuang0604/status/1443248831102136333">Read thread</button></div>
+</article><article class="tip reveal" id="tip-8" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Slides</span></div>
+  <h3><a href="https://www.dropbox.com/s/2s0wt4uxv9vk3gb/2022_11_18%20Guest_lecture_Harvard.pptx?dl=0" target="_blank" rel="noopener">The Road to Becoming an AI Ninja (guest lecture at Harvard University)</a></h3>
+  <div class="tip-actions"><a class="tip-open" href="https://www.dropbox.com/s/2s0wt4uxv9vk3gb/2022_11_18%20Guest_lecture_Harvard.pptx?dl=0" target="_blank" rel="noopener">Open slides &nearr;</a></div>
+</article><article class="tip reveal" id="tip-9" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-bsky"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5.2 3.3C7.9 5.3 10.8 9.4 12 11.7c1.2-2.3 4.1-6.4 6.8-8.4 1.9-1.4 5.1-2.6 5.1 1 0 .7-.4 6-.7 6.8-.8 3-3.9 3.7-6.6 3.3 4.7.8 5.9 3.5 3.3 6.1-4.9 5-7-1.3-7.6-2.9l-.3-.8-.3.8c-.6 1.6-2.7 7.9-7.6 2.9-2.6-2.6-1.4-5.3 3.3-6.1-2.7.4-5.8-.3-6.6-3.3C.6 10.3.2 5 .2 4.3c0-3.6 3.1-2.4 5-1z"/></svg>Bluesky post</span></div>
+  <h3><a href="https://bsky.app/profile/jbhuang0604.bsky.social/post/3lcbmsfnzm224" target="_blank" rel="noopener">How to Drive Your Research Forward</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="bsky" data-title="How to Drive Your Research Forward" data-uri="at://did:plc:medlwnut6g2efyoas543imbq/app.bsky.feed.post/3lcbmsfnzm224" data-url="https://bsky.app/profile/jbhuang0604.bsky.social/post/3lcbmsfnzm224">Read post</button></div>
+</article><article class="tip reveal" id="tip-10" data-cat="doing-research">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1997882311790968896" target="_blank" rel="noopener">How to Get Citations?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to Get Citations?" data-id="1997882311790968896" data-url="https://x.com/jbhuang0604/status/1997882311790968896">Read thread</button></div>
+</article></div></section><section class="tip-section" id="working-with-your-mentors" data-cat="working-with-your-mentors"><div class="section-head"><h2>Working with your mentors</h2><span class="count">6</span></div><div class="tips"><article class="tip reveal" id="tip-11" data-cat="working-with-your-mentors">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1453378296608137229" target="_blank" rel="noopener">How to share progress with your mentors/collaborators?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to share progress with your mentors/collaborators?" data-id="1453378296608137229" data-url="https://x.com/jbhuang0604/status/1453378296608137229">Read thread</button></div>
+</article><article class="tip reveal" id="tip-12" data-cat="working-with-your-mentors">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1653614931202195458" target="_blank" rel="noopener">How to meet with your advisor?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to meet with your advisor?" data-id="1653614931202195458" data-url="https://x.com/jbhuang0604/status/1653614931202195458">Read thread</button></div>
+</article><article class="tip reveal" id="tip-13" data-cat="working-with-your-mentors">
+  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+  <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/working-with-mentor.md" target="_blank" rel="noopener">How to work with my mentors effectively?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to work with my mentors effectively?" data-article="working-with-mentor" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/working-with-mentor.md">Read article</button></div>
+</article><article class="tip reveal" id="tip-14" data-cat="working-with-your-mentors">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1546361365778022400" target="_blank" rel="noopener">How to work with your advisor?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to work with your advisor?" data-id="1546361365778022400" data-url="https://x.com/jbhuang0604/status/1546361365778022400">Read thread</button></div>
+</article><article class="tip reveal" id="tip-15" data-cat="working-with-your-mentors">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1665183152887808000" target="_blank" rel="noopener">How to work with a busy advisor?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to work with a busy advisor?" data-id="1665183152887808000" data-url="https://x.com/jbhuang0604/status/1665183152887808000">Read thread</button></div>
+</article><article class="tip reveal" id="tip-16" data-cat="working-with-your-mentors">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1563740402657775618" target="_blank" rel="noopener">How to work with your senior advisor?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to work with your senior advisor?" data-id="1563740402657775618" data-url="https://x.com/jbhuang0604/status/1563740402657775618">Read thread</button></div>
+</article></div></section><section class="tip-section" id="writing" data-cat="writing"><div class="section-head"><h2>Writing</h2><span class="count">11</span></div><div class="tips"><article class="tip reveal" id="tip-17" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1638029709073166336" target="_blank" rel="noopener">How to write the Introduction?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write the Introduction?" data-id="1638029709073166336" data-url="https://x.com/jbhuang0604/status/1638029709073166336">Read thread</button></div>
+</article><article class="tip reveal" id="tip-18" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+  <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/related-work.md" target="_blank" rel="noopener">How to write the Related Work?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to write the Related Work?" data-article="related-work" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/related-work.md">Read article</button></div>
+</article><article class="tip reveal" id="tip-19" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+  <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/paper-writing.md" target="_blank" rel="noopener">How to write papers that are easy to read?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to write papers that are easy to read?" data-article="paper-writing" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/paper-writing.md">Read article</button></div>
+</article><article class="tip reveal" id="tip-20" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1437443017510621185" target="_blank" rel="noopener">How to write a paper that looks like a good one?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write a paper that looks like a good one?" data-id="1437443017510621185" data-url="https://x.com/jbhuang0604/status/1437443017510621185">Read thread</button></div>
+</article><article class="tip reveal" id="tip-21" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1437931004451250176" target="_blank" rel="noopener">How to write clear and concise sentences?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write clear and concise sentences?" data-id="1437931004451250176" data-url="https://x.com/jbhuang0604/status/1437931004451250176">Read thread</button></div>
+</article><article class="tip reveal" id="tip-22" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1665738070002483201" target="_blank" rel="noopener">How to draw an overview figure?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to draw an overview figure?" data-id="1665738070002483201" data-url="https://x.com/jbhuang0604/status/1665738070002483201">Read thread</button></div>
+</article><article class="tip reveal" id="tip-23" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1626372600824844289" target="_blank" rel="noopener">How to create a good table?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to create a good table?" data-id="1626372600824844289" data-url="https://x.com/jbhuang0604/status/1626372600824844289">Read thread</button></div>
+</article><article class="tip reveal" id="tip-24" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1643118681960923137" target="_blank" rel="noopener">How to write math in a paper?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write math in a paper?" data-id="1643118681960923137" data-url="https://x.com/jbhuang0604/status/1643118681960923137">Read thread</button></div>
+</article><article class="tip reveal" id="tip-25" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1387148974377865219" target="_blank" rel="noopener">How to prepare journal response letter?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare journal response letter?" data-id="1387148974377865219" data-url="https://x.com/jbhuang0604/status/1387148974377865219">Read thread</button></div>
+</article><article class="tip reveal" id="tip-26" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1592563395936817154" target="_blank" rel="noopener">How to prepare supplementary material?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare supplementary material?" data-id="1592563395936817154" data-url="https://x.com/jbhuang0604/status/1592563395936817154">Read thread</button></div>
+</article><article class="tip reveal" id="tip-27" data-cat="writing">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1672342931473137664" target="_blank" rel="noopener">How to cite papers?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to cite papers?" data-id="1672342931473137664" data-url="https://x.com/jbhuang0604/status/1672342931473137664">Read thread</button></div>
+</article></div></section><section class="tip-section" id="presentation" data-cat="presentation"><div class="section-head"><h2>Presentation</h2><span class="count">9</span></div><div class="tips"><article class="tip reveal" id="tip-28" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1548882661581754370" target="_blank" rel="noopener">How to start a presentation?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to start a presentation?" data-id="1548882661581754370" data-url="https://x.com/jbhuang0604/status/1548882661581754370">Read thread</button></div>
+</article><article class="tip reveal" id="tip-29" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1549959041908150275" target="_blank" rel="noopener">How to end a presentation?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to end a presentation?" data-id="1549959041908150275" data-url="https://x.com/jbhuang0604/status/1549959041908150275">Read thread</button></div>
+</article><article class="tip reveal" id="tip-30" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1553583984948531205" target="_blank" rel="noopener">How to handle questions in a presentation?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to handle questions in a presentation?" data-id="1553583984948531205" data-url="https://x.com/jbhuang0604/status/1553583984948531205">Read thread</button></div>
+</article><article class="tip reveal" id="tip-31" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1506101759911116809" target="_blank" rel="noopener">How to present a line plot?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to present a line plot?" data-id="1506101759911116809" data-url="https://x.com/jbhuang0604/status/1506101759911116809">Read thread</button></div>
+</article><article class="tip reveal" id="tip-32" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1397058827405742085" target="_blank" rel="noopener">How to prepare your presentation slides?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare your presentation slides?" data-id="1397058827405742085" data-url="https://x.com/jbhuang0604/status/1397058827405742085">Read thread</button></div>
+</article><article class="tip reveal" id="tip-33" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1509033327981965313" target="_blank" rel="noopener">How to organize your talk?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to organize your talk?" data-id="1509033327981965313" data-url="https://x.com/jbhuang0604/status/1509033327981965313">Read thread</button></div>
+</article><article class="tip reveal" id="tip-34" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1865199644415832424" target="_blank" rel="noopener">How to design your presentation?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to design your presentation?" data-id="1865199644415832424" data-url="https://x.com/jbhuang0604/status/1865199644415832424">Read thread</button></div>
+</article><article class="tip reveal" id="tip-35" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1866987294894231756" target="_blank" rel="noopener">How to avoid common mistakes in your presentation?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to avoid common mistakes in your presentation?" data-id="1866987294894231756" data-url="https://x.com/jbhuang0604/status/1866987294894231756">Read thread</button></div>
+</article><article class="tip reveal" id="tip-36" data-cat="presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1983579012476621192" target="_blank" rel="noopener">How to structure your talk with a story?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to structure your talk with a story?" data-id="1983579012476621192" data-url="https://x.com/jbhuang0604/status/1983579012476621192">Read thread</button></div>
+</article></div></section><section class="tip-section" id="poster-presentation" data-cat="poster-presentation"><div class="section-head"><h2>Poster Presentation</h2><span class="count">3</span></div><div class="tips"><article class="tip reveal" id="tip-37" data-cat="poster-presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1438948793718804486" target="_blank" rel="noopener">How to make a research poster?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to make a research poster?" data-id="1438948793718804486" data-url="https://x.com/jbhuang0604/status/1438948793718804486">Read thread</button></div>
+</article><article class="tip reveal" id="tip-38" data-cat="poster-presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1518097856325996545" target="_blank" rel="noopener">How to present a poster at a conference?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to present a poster at a conference?" data-id="1518097856325996545" data-url="https://x.com/jbhuang0604/status/1518097856325996545">Read thread</button></div>
+</article><article class="tip reveal" id="tip-39" data-cat="poster-presentation">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1974198882906325054" target="_blank" rel="noopener">How to revise an academic poster?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to revise an academic poster?" data-id="1974198882906325054" data-url="https://x.com/jbhuang0604/status/1974198882906325054">Read thread</button></div>
+</article></div></section><section class="tip-section" id="communication" data-cat="communication"><div class="section-head"><h2>Communication</h2><span class="count">9</span></div><div class="tips"><article class="tip reveal" id="tip-40" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1752768310087737588" target="_blank" rel="noopener">How to present your work via videos?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to present your work via videos?" data-id="1752768310087737588" data-url="https://x.com/jbhuang0604/status/1752768310087737588">Read thread</button></div>
+</article><article class="tip reveal" id="tip-41" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1379448897823776769" target="_blank" rel="noopener">How to disseminate your research?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to disseminate your research?" data-id="1379448897823776769" data-url="https://x.com/jbhuang0604/status/1379448897823776769">Read thread</button></div>
+</article><article class="tip reveal" id="tip-42" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1472808608874352641" target="_blank" rel="noopener">How to ask research questions?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to ask research questions?" data-id="1472808608874352641" data-url="https://x.com/jbhuang0604/status/1472808608874352641">Read thread</button></div>
+</article><article class="tip reveal" id="tip-43" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1438948793718804486" target="_blank" rel="noopener">How to make a research poster?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to make a research poster?" data-id="1438948793718804486" data-url="https://x.com/jbhuang0604/status/1438948793718804486">Read thread</button></div>
+</article><article class="tip reveal" id="tip-44" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1515912622721355781" target="_blank" rel="noopener">How to improve asynchronous communication?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to improve asynchronous communication?" data-id="1515912622721355781" data-url="https://x.com/jbhuang0604/status/1515912622721355781">Read thread</button></div>
+</article><article class="tip reveal" id="tip-45" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1520615196498214913" target="_blank" rel="noopener">How to communicate clearly?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to communicate clearly?" data-id="1520615196498214913" data-url="https://x.com/jbhuang0604/status/1520615196498214913">Read thread</button></div>
+</article><article class="tip reveal" id="tip-46" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1528566229505650691" target="_blank" rel="noopener">How to set up a good calendar invite?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to set up a good calendar invite?" data-id="1528566229505650691" data-url="https://x.com/jbhuang0604/status/1528566229505650691">Read thread</button></div>
+</article><article class="tip reveal" id="tip-47" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1611588521440976898" target="_blank" rel="noopener">How to get remembered?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to get remembered?" data-id="1611588521440976898" data-url="https://x.com/jbhuang0604/status/1611588521440976898">Read thread</button></div>
+</article><article class="tip reveal" id="tip-48" data-cat="communication">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1866260228150337632" target="_blank" rel="noopener">How to schedule a meeting?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to schedule a meeting?" data-id="1866260228150337632" data-url="https://x.com/jbhuang0604/status/1866260228150337632">Read thread</button></div>
+</article></div></section><section class="tip-section" id="career" data-cat="career"><div class="section-head"><h2>Career</h2><span class="count">18</span></div><div class="tips"><article class="tip reveal" id="tip-49" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1433651068282540033" target="_blank" rel="noopener">How to prepare your Curriculum Vitae?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare your Curriculum Vitae?" data-id="1433651068282540033" data-url="https://x.com/jbhuang0604/status/1433651068282540033">Read thread</button></div>
+</article><article class="tip reveal" id="tip-50" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1438337355031719941" target="_blank" rel="noopener">How to find a research internship?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to find a research internship?" data-id="1438337355031719941" data-url="https://x.com/jbhuang0604/status/1438337355031719941">Read thread</button></div>
+</article><article class="tip reveal" id="tip-51" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1505734716657438724" target="_blank" rel="noopener">How to intern?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to intern?" data-id="1505734716657438724" data-url="https://x.com/jbhuang0604/status/1505734716657438724">Read thread</button></div>
+</article><article class="tip reveal" id="tip-52" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1627191986091438080" target="_blank" rel="noopener">How to find research opportunities?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to find research opportunities?" data-id="1627191986091438080" data-url="https://x.com/jbhuang0604/status/1627191986091438080">Read thread</button></div>
+</article><article class="tip reveal" id="tip-53" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1482238901595127808" target="_blank" rel="noopener">How to prepare for a graduate school interview?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare for a graduate school interview?" data-id="1482238901595127808" data-url="https://x.com/jbhuang0604/status/1482238901595127808">Read thread</button></div>
+</article><article class="tip reveal" id="tip-54" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1472410988322377732" target="_blank" rel="noopener">How to improve graduate application after submission?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to improve graduate application after submission?" data-id="1472410988322377732" data-url="https://x.com/jbhuang0604/status/1472410988322377732">Read thread</button></div>
+</article><article class="tip reveal" id="tip-55" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1425204888301150208" target="_blank" rel="noopener">How do I maximize my chance for PhD programs?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How do I maximize my chance for PhD programs?" data-id="1425204888301150208" data-url="https://x.com/jbhuang0604/status/1425204888301150208">Read thread</button></div>
+</article><article class="tip reveal" id="tip-56" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1522072974068703233" target="_blank" rel="noopener">How to ask for a letter of recommendation?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to ask for a letter of recommendation?" data-id="1522072974068703233" data-url="https://x.com/jbhuang0604/status/1522072974068703233">Read thread</button></div>
+</article><article class="tip reveal" id="tip-57" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1523505108318924802" target="_blank" rel="noopener">How to survive the first year of PhD?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to survive the first year of PhD?" data-id="1523505108318924802" data-url="https://x.com/jbhuang0604/status/1523505108318924802">Read thread</button></div>
+</article><article class="tip reveal" id="tip-58" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1852505510035026086" target="_blank" rel="noopener">How to prepare a phone interview for faculty positions?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare a phone interview for faculty positions?" data-id="1852505510035026086" data-url="https://x.com/jbhuang0604/status/1852505510035026086">Read thread</button></div>
+</article><article class="tip reveal" id="tip-59" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1533302893364789257" target="_blank" rel="noopener">How to get a tenure-track faculty job?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to get a tenure-track faculty job?" data-id="1533302893364789257" data-url="https://x.com/jbhuang0604/status/1533302893364789257">Read thread</button></div>
+</article><article class="tip reveal" id="tip-60" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1592024757062750209" target="_blank" rel="noopener">How to email faculty as a prospective student?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to email faculty as a prospective student?" data-id="1592024757062750209" data-url="https://x.com/jbhuang0604/status/1592024757062750209">Read thread</button></div>
+</article><article class="tip reveal" id="tip-61" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Slides</span></div>
+  <h3><a href="https://www.dropbox.com/s/avkflol8mx99c7e/2022_12_05%20Academic%20Job%20workshop.pptx?dl=0" target="_blank" rel="noopener">Fantastic Faculty Jobs and How to Get Them?</a></h3>
+  <div class="tip-actions"><a class="tip-open" href="https://www.dropbox.com/s/avkflol8mx99c7e/2022_12_05%20Academic%20Job%20workshop.pptx?dl=0" target="_blank" rel="noopener">Open slides &nearr;</a></div>
+</article><article class="tip reveal" id="tip-62" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1636597849130450948" target="_blank" rel="noopener">How to find a good PhD advisor?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to find a good PhD advisor?" data-id="1636597849130450948" data-url="https://x.com/jbhuang0604/status/1636597849130450948">Read thread</button></div>
+</article><article class="tip reveal" id="tip-63" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1694789023175266553" target="_blank" rel="noopener">How to write an email to a potential advisor?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write an email to a potential advisor?" data-id="1694789023175266553" data-url="https://x.com/jbhuang0604/status/1694789023175266553">Read thread</button></div>
+</article><article class="tip reveal" id="tip-64" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1704969868301201723" target="_blank" rel="noopener">How to invite yourself to give a talk?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to invite yourself to give a talk?" data-id="1704969868301201723" data-url="https://x.com/jbhuang0604/status/1704969868301201723">Read thread</button></div>
+</article><article class="tip reveal" id="tip-65" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1704714420989862299" target="_blank" rel="noopener">How to get people to know you?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to get people to know you?" data-id="1704714420989862299" data-url="https://x.com/jbhuang0604/status/1704714420989862299">Read thread</button></div>
+</article><article class="tip reveal" id="tip-66" data-cat="career">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1896673265378308497" target="_blank" rel="noopener">How to schedule your defense?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to schedule your defense?" data-id="1896673265378308497" data-url="https://x.com/jbhuang0604/status/1896673265378308497">Read thread</button></div>
+</article></div></section><section class="tip-section" id="productivity" data-cat="productivity"><div class="section-head"><h2>Productivity</h2><span class="count">5</span></div><div class="tips"><article class="tip reveal" id="tip-67" data-cat="productivity">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1430003911037947904" target="_blank" rel="noopener">How to manage your time?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to manage your time?" data-id="1430003911037947904" data-url="https://x.com/jbhuang0604/status/1430003911037947904">Read thread</button></div>
+</article><article class="tip reveal" id="tip-68" data-cat="productivity">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1430003911037947904" target="_blank" rel="noopener">How to be productive?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to be productive?" data-id="1430003911037947904" data-url="https://x.com/jbhuang0604/status/1430003911037947904">Read thread</button></div>
+</article><article class="tip reveal" id="tip-69" data-cat="productivity">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1570131220499148800" target="_blank" rel="noopener">How to develop a productive routine?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to develop a productive routine?" data-id="1570131220499148800" data-url="https://x.com/jbhuang0604/status/1570131220499148800">Read thread</button></div>
+</article><article class="tip reveal" id="tip-70" data-cat="productivity">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1643454248229785604" target="_blank" rel="noopener">How to multitask?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to multitask?" data-id="1643454248229785604" data-url="https://x.com/jbhuang0604/status/1643454248229785604">Read thread</button></div>
+</article><article class="tip reveal" id="tip-71" data-cat="productivity">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1665218942611124225" target="_blank" rel="noopener">How to know when to stop working on a project?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to know when to stop working on a project?" data-id="1665218942611124225" data-url="https://x.com/jbhuang0604/status/1665218942611124225">Read thread</button></div>
+</article></div></section><section class="tip-section" id="networking" data-cat="networking"><div class="section-head"><h2>Networking</h2><span class="count">4</span></div><div class="tips"><article class="tip reveal" id="tip-72" data-cat="networking">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1517352789780934656" target="_blank" rel="noopener">How to network in a in-person conference?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to network in a in-person conference?" data-id="1517352789780934656" data-url="https://x.com/jbhuang0604/status/1517352789780934656">Read thread</button></div>
+</article><article class="tip reveal" id="tip-73" data-cat="networking">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1446692346800873477" target="_blank" rel="noopener">How to network in a virtual conference?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to network in a virtual conference?" data-id="1446692346800873477" data-url="https://x.com/jbhuang0604/status/1446692346800873477">Read thread</button></div>
+</article><article class="tip reveal" id="tip-74" data-cat="networking">
+  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+  <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/cold-emails.md" target="_blank" rel="noopener">How to write good cold emails?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to write good cold emails?" data-article="cold-emails" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/cold-emails.md">Read article</button></div>
+</article><article class="tip reveal" id="tip-75" data-cat="networking">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1441548826645602309" target="_blank" rel="noopener">How do I get professors to answer my emails?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How do I get professors to answer my emails?" data-id="1441548826645602309" data-url="https://x.com/jbhuang0604/status/1441548826645602309">Read thread</button></div>
+</article></div></section><section class="tip-section" id="financial" data-cat="financial"><div class="section-head"><h2>Financial</h2><span class="count">1</span></div><div class="tips"><article class="tip reveal" id="tip-76" data-cat="financial">
+  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+  <h3><a href="https://x.com/jbhuang0604/status/1510479669962940416" target="_blank" rel="noopener">How to save for retirement as a graduate student (in the US)?</a></h3>
+  <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to save for retirement as a graduate student (in the US)?" data-id="1510479669962940416" data-url="https://x.com/jbhuang0604/status/1510479669962940416">Read thread</button></div>
+</article></div></section>
+<p class="empty">No tips match your search.</p>
+</main>
+<footer class="footer"><p>&copy; Jia-Bin Huang &middot; <a href="https://github.com/jbhuang0604/awesome-tips">jbhuang0604/awesome-tips</a></p></footer>
+<button class="to-top" type="button" aria-label="Back to top">&uarr;</button>
+
+<dialog class="reader" aria-labelledby="reader-title">
+  <div class="reader-head"><h2 id="reader-title"></h2><a id="reader-src" target="_blank" rel="noopener"></a>
+    <button class="reader-close" type="button" aria-label="Close">&times;</button></div>
+  <div class="reader-body"></div>
+</dialog>
+<template id="article-steady-progress">
+<p>[<a target="_blank" rel="noopener" href="https://twitter.com/jbhuang0604/status/1419880122006519809">Link to the original tweet</a>]</p>
+<p>I worked so damn hard but "IT JUST DOESN'T WORK!" 
+How can I unblock myself quickly and make good progress toward the goals? </p>
+<p>Below I compiled a list of tips that I found useful. </p>
+<h2>Imagine success</h2>
+<p>Forget about all the technical difficulties for a moment. Imagine you finish your project successfully, would you find the outcome exciting? </p>
+<p>If not, drop the project. Yep, just drop it. Free up your time to work on important problems.</p>
+<video src="https://user-images.githubusercontent.com/987204/127598836-21f6d798-5722-4361-b322-17397abca8fc.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Work backward</h2>
+<p>Say your project involves three steps: A -&gt; B -&gt; C.</p>
+<p>First, assume that you have perfect output of B and work on the step C. </p>
+<p>Next, assume that you have perfect output A and work on the step B and so on.</p>
+<p>In the end, you will have a fully working method.</p>
+<p>Okay, this is weird. WHY?</p>
+<p>Because you get to
+1) see final outcome early
+2) measure the performance upper bound
+3) focus on each task with perfect inputs without distraction
+4) figure what are needed to achieve the desire results.</p>
+<video src="https://user-images.githubusercontent.com/987204/127598869-d509e7cb-fd3d-4b00-8c98-f52ea6a0d9a8.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Toy examples</h2>
+<p>Design toy examples that capture the essence of your problem. They are sufficiently simple so you can focus on the core problem.</p>
+<p>It's also often helpful to construct/synthesize such toy examples so that you have access to all the ground truth in all the steps.</p>
+<video src="https://user-images.githubusercontent.com/987204/127598916-84c5dab4-40c0-4a96-8597-e9301673bbf0.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Baseline first</h2>
+<p>Don't know where to start? Start with trying out baseline methods on your problem.</p>
+<p>It helps identify limitations of the state-of-the-art. If they work perfectly well, why do you need to work on this problem? </p>
+<p>Finding specific gap helps motivate your work.</p>
+<video src="https://user-images.githubusercontent.com/987204/127598954-9b4d339c-8680-45ed-8eb6-2121420cf9e3.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Simple case first</h2>
+<p>If your method does not work on simple/trivial cases, how could you expect it to work on unconstrained, real-world cases?</p>
+<video src="https://user-images.githubusercontent.com/987204/127598996-8fb68359-dc3a-4654-9714-d7b0c9952db9.mp4" controls muted playsinline preload="metadata"></video>
+<h2>One thing at a time</h2>
+<p>When doing experiments, change exactly ONE thing at a time. This helps you understand what the results mean.</p>
+<video src="https://user-images.githubusercontent.com/987204/127599041-7efa7e30-7872-4128-ab68-ffead74d2935.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Identify proxy</h2>
+<p>Do not use full-scale experiments (that may take weeks to complete) as the only way to validate your ideas. Run smaller-scale/simpler experiments with short turnaround time so you get to iteratively refine your ideas a lot faster.</p>
+<video src="https://user-images.githubusercontent.com/987204/127599091-aa952c0a-970c-476f-963b-358ccf55f6a5.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Automate everything</h2>
+<p>If you find that you need to do the same task twice, write a script for that.</p>
+<p>Your future self will thank you.</p>
+<video src="https://user-images.githubusercontent.com/987204/127599125-8689bbda-5c78-4519-b732-12491ac8ef65.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Visualize everything</h2>
+<p>You cannot debug what you cannot see. Investing time in visualizing your inputs/intermediate steps/outputs is definitely worthwhile!</p>
+<video src="https://user-images.githubusercontent.com/987204/127599163-160b670c-4290-4137-8a65-16c769b9975d.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Quantify success</h2>
+<p>Instead of always eyeballing a few results on your own, identify a couple of quantitative metrics for your problem and let them guide your exploration.</p>
+<video src="https://user-images.githubusercontent.com/987204/127599203-96af318a-2026-4d7f-8d98-5ee3494ff20a.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Make the best use of machine time</h2>
+<p>Plan your experiments so that your machines still work for you while you are not working.</p>
+<video src="https://user-images.githubusercontent.com/987204/127599236-f53f245e-f73e-4f61-8ba6-d65c25e7a028.mp4" controls muted playsinline preload="metadata"></video></template><template id="article-working-with-mentor">
+<p>[<a target="_blank" rel="noopener" href="https://twitter.com/jbhuang0604/status/1418407079077842944">Link to the original tweet</a>]</p>
+<p>I get this question frequently in my open office hours. 
+I am still learning as well but I hope sharing my ✌💰 may be helpful to some.</p>
+<p>Key idea: <strong>Help them help you!</strong></p>
+<p>How? Check out the thread 🧵</p>
+<h2>Frequent update</h2>
+<p>Setting up weekly meeting with your mentors is great. But, do NOT stay silent during the week. Nothing is more frustrating to learn that the student got stuck 20 mins after the meeting last week in a meeting. </p>
+<p>Your mentors want you to succeed! Help them do so!</p>
+<video src="https://user-images.githubusercontent.com/987204/127599835-97e0f52b-2703-4100-b7aa-27236a0a0780.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Manage meetings</h2>
+<p>Before: send results/agenda whenever they are available. Give your mentors time to digest them.</p>
+<p>In the meeting: progress update. Reserve the last 10 mins to discuss next steps.</p>
+<p>After: Send a summary and an actionable plan to keep everyone on the same page.</p>
+<video src="https://user-images.githubusercontent.com/987204/127599883-274af3a5-4ffd-444d-9a80-28f639042a64.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Stick with the plan</h2>
+<p>Once you have an actionable plan that everyone agrees with, please stick with the plan. Quite often junior students may go ahead and work on some other tasks instead. </p>
+<p>If you think the plan should be revised, talk to your mentors and convince them.</p>
+<video src="https://user-images.githubusercontent.com/987204/127599915-f43211be-b087-4133-b78a-b3dd3514812d.mp4" controls muted playsinline preload="metadata"></video>
+<h2>One single slide deck</h2>
+<p>Put ALL the progress/results/figures/discussions in one single slide deck. This saves 5 mins in the meeting locating files and trying to retrieve results two weeks ago when someone asks for it.</p>
+<video src="https://user-images.githubusercontent.com/987204/127599972-4f268319-381e-4b28-a8b1-f15ee3b05283.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Pls no "It doesn't work"</h2>
+<p>"Say sth like: I’ve narrowed down the problem to step B. Until step A, you can see that it works, because you put in X and you get Y out, as we expect. You can see how it fails here at B. I’ve ruled out W and Z as the cause.” http://people.csail.mit.edu/billf/publications/How_To_Do_Research.pdf</p>
+<video src="https://user-images.githubusercontent.com/987204/127600020-5195585d-ce5f-4c9a-8ecf-c338654708b7.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Do not avoid meetings</h2>
+<p>When you make less progress or get stuck somewhere, it feels right to cancel the meeting as you have nothing to report. No! That's a TERRIBLE idea! Discuss the problems with your mentors/collaborators. Help them help you get unstuck.</p>
+<video src="https://user-images.githubusercontent.com/987204/127600077-964686e3-d89c-4987-860d-cf36daaa668e.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Don't try figuring everything out yourself</h2>
+<p>If you spend 15 mins googling and still don't know where to start, please reach out to your peers/mentors. Asking for help is not a sign of weakness.</p>
+<video src="https://user-images.githubusercontent.com/987204/127600165-6407b713-a983-4181-bdf3-fe42a93ebcc7.mp4" controls muted playsinline preload="metadata"></video></template><template id="article-related-work">
+<p>[<a target="_blank" rel="noopener" href="https://twitter.com/jbhuang0604/status/1417117742302433286">Link to the original tweet</a>]</p>
+<p>I enjoy reading/writing the related work section of a paper. It helps organize prior research and put the contributions of the work in proper context. </p>
+<p>But HOW? Check the thread!</p>
+<h2>Divide and conquer</h2>
+<p>No one likes to read 1-2 pages full of texts. Identify a couple of important “topics” relevant to your research. Add paragraph titles (\paragraph{}) so that it’s easy to navigate.</p>
+<h2>Topic</h2>
+<p>For each topic, write about 
+1) the TRAJECTORY of the research progress as a story and 
+2) the RELATIONSHIP of prior art and this paper.</p>
+<h2>Trajectory</h2>
+<p>Describe what the problem is, why is it challenging, and what people have done in this field to tackle the problem? Connect existing work into a clear research trajectory.</p>
+<h2>Avoid laundry list</h2>
+<p>Organizing and writing a topic as a clear trajectory is not easy. So instead of learning what to write, it’s often helpful learning what NOT to write.</p>
+<p>No “authors A did blah blah. Author B did blah blah. Author C”. Focus on the work, not the people.</p>
+<h2>Don’t use citations as nouns</h2>
+<p>Your sentences should still be complete and correct even if you  remove all the parenthetical citations.</p>
+<h2>Don’t just describe, RELATE it</h2>
+<p>In each topic, articulate the relationship between prior work and yours. Ex:</p>
+<p>Our work is similar as we also …
+Our work differs in …
+Unlike/in contrast to …, we …</p>
+<h2>Identifying the key differences</h2>
+<p>Try finding ONE key contrastive concept to separate your work from others. Highlight them with \emph. Ex:</p>
+<ul>
+<li>Multiple -&gt; Single</li>
+<li>Content-agnostic -&gt; Content-aware</li>
+<li>Static -&gt; Dynamic</li>
+</ul>
+<h2>Be respectful</h2>
+<p>Do not trash prior work. The authors may likely be your reviewer…</p>
+<h2>Be generous</h2>
+<p>Make sure that you cover all the important references. Giving people credits does not make your work less worthy.</p></template><template id="article-paper-writing">
+<p>[<a target="_blank" rel="noopener" href="https://twitter.com/jbhuang0604/status/1279992087497314305?s=20">Link to the original tweet</a>]</p>
+<p>Sharing one idea I found useful for paper writing:</p>
+<p><strong>Do NOT ask people to solve correspondence problems.</strong></p>
+<p>Some Dos and Don'ts examples below:</p>
+<h2>Figures</h2>
+<p>Don't ask people to match (a), (b), (c) ... with the descriptions in the figure caption.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcNsmMMWoAE0Yhu?format=jpg" /></p>
+<h2>Figure caption</h2>
+<p>Use "self-contained" caption. It's annoying to dig into the texts and match them to the figures. Ain't nobody got time for that! ⌚️</p>
+<p>Also, add a figure "caption title" (in bold fonts). It allows readers to navigate through figures quickly.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcNtPhnXsAEtrsR?format=jpg&amp;name=medium" /></p>
+<h2>Notations</h2>
+<p>Give specific, meaningful names to your math notations. For example, the readers won't need to go back and forth to figure what each term means.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcNukcgXQAY3Ebi?format=jpg&amp;name=medium" /></p>
+<h2>Which</h2>
+<p>I found that many of my students love to use "which" in their sentences. I hate it ... because I often cannot figure out what exactly "which" refers to. Break it down into simple sentences and spell out what that subject of the sentence is.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcNu82eX0AEZZm2?format=jpg&amp;name=medium" /></p>
+<h2>Respectively</h2>
+<p>It's hard to parse which corresponds to which in the sentence that ends with "respectively" (have to solve a long-range correspondence problem). Break them them so that one sentence talks about one thing.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcNvqUwXkAAfDu3?format=jpg&amp;name=medium" /></p>
+<h2>Citations</h2>
+<p>People like to use many acronyms for their methods. It may be hard for readers to memorize/match which method/dataset/metric you are referring to. Adding citations is an easy way to fix this.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcNx219XQAAlqe1?format=jpg&amp;name=medium" /></p>
+<h2>Names for notations</h2>
+<p>When using notations in the sentences, mention their "names" as well. The readers won't need to flip through your papers to look up what these notations mean.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcPzNv7WAAA_dQX?format=jpg&amp;name=medium" /></p>
+<h2>Connect figures with equations, notations, and sections</h2>
+<p>I view the overview figure in a paper a centralized hub that connects all the important equations, notations, and sections in one place. This makes it easy for people to understand how everything fits together.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcQh1LxXYAYCixH?format=jpg&amp;name=medium" /></p>
+<h2>Tables</h2>
+<p>Factorize the variants/attributes of different methods so that it becomes clear to compare one with another.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcQn3_9X0AQmDtp?format=jpg&amp;name=medium" /></p>
+<h2>One table, one message</h2>
+<p>Decompose your big table so that each table conveys exactly one thing. This avoids people from having to compare results from distant rows. Having multiple smaller tables gets the point across easier. (Don't worry about the redundancy.)</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EcSpe1PXsAY1pjG?format=jpg&amp;name=medium" /></p>
+<h2>Group subfigures</h2>
+<p>Don't ask readers to figure out the grouping (b-c) and (d-e) in the caption when you explicitly group them. </p>
+<p>How to create underbracket? Ex:</p>
+<p>$\underbracket[1pt][2.0mm]{\hspace{\FIGWIDTH}}_%  <br />
+    {\substack{\vspace{-2.0mm}\
+\colorbox{white}{(a) Input}}}$</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/Epk2z1nW8AErvCC?format=jpg&amp;name=medium" /></p>
+<h2>Parallelism</h2>
+<p>When applicable, use repetitive grammatical elements in your sentence. It helps the readers to easily parse the parallel concepts you want to convey.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EyKZAeyXEAMc6A9?format=jpg&amp;name=medium" /></p>
+<h2>Table organization</h2>
+<p>Merge tables sharing the same structure. Label the metric (the larger/smaller the better) with up-arrow and down-arrow so that your readers don't need to look them up.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EyKZGYuXEAIs3-w?format=jpg&amp;name=medium" /></p>
+<h2>Shape attributes</h2>
+<p>Leverage the shape attributes (color, thickness) to encode the message. </p>
+<p>Also, use a deemphasized image in the background to avoid mental matching.</p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/EyKakvOXIAIpxUk?format=jpg&amp;name=medium" /></p></template><template id="article-cold-emails">
+<p>[<a target="_blank" rel="noopener" href="https://twitter.com/jbhuang0604/status/1420611695848869892">Link to the original tweet</a>]</p>
+<p>Writing emails to a stranger could be daunting, but it's a great way to build connections, explore opportunities, and even advance your career.</p>
+<p>How do we write an effective cold email? </p>
+<p>Check out the thread below for some ideas.</p>
+<h2>Contents</h2>
+<p>Your email should contain the following four elements. </p>
+<ul>
+<li>Greeting: "Hello"</li>
+<li>Introduction: "My name is Inigo Montoya."</li>
+<li>Context/Connection: "You killed my father."</li>
+<li>Call for action: "Prepare to die."</li>
+</ul>
+<video src="https://user-images.githubusercontent.com/987204/127597993-dd517966-7685-481d-9adb-3892096d230e.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Greeting</h2>
+<p>Understand basic email etiquette. Do not use Miss / Mrs. particularly if you know the recipient has a PhD. Respect their expertise. </p>
+<p><img loading="lazy" alt="Figures" src="https://pbs.twimg.com/media/E7cBs5DWEAAFWRq?format=jpg&amp;name=large" /></p>
+<p>Image credit: <a target="_blank" rel="noopener" href="https://twitter.com/brandonbayne/status/1416508720683622407">link</a></p>
+<h2>Introduction</h2>
+<p>A simple one would work. My name is NAME. I am a POSITION from AFFILIATION. I am writing to WHAT DO YOU WANT</p>
+<p><img loading="lazy" alt="Figures" src="https://media.giphy.com/media/Q7LP0tm86sBWIqjFCL/giphy.gif" /></p>
+<h2>Context</h2>
+<p>Provide SPECIFIC context, personal connection, background information in your email. Do your homework!</p>
+<video src="https://user-images.githubusercontent.com/987204/127597929-7bc7c8db-602e-4340-a544-9d6b29979e1c.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Call for action</h2>
+<p>Spell out what you expect the recipient to do after reading the email. Make it ACTIONABLE (e.g., set up a short meeting, answer a question, or prepare to die).</p>
+<video src="https://user-images.githubusercontent.com/987204/127598163-446fa368-375b-4c97-a5ff-f5fe27fcbc70.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Consistent format</h2>
+<p>This pitfall is quite common in inquiry emails from prospective students. Ex:</p>
+<p>"I am fascinated by your work <paper A> and <paper B>." where paper titles are of inconsistent font type/sizes. This almost surely indicates that you are sending massive emails.</p>
+<video src="https://user-images.githubusercontent.com/987204/127598224-54e9863b-442d-4de7-8efe-3db8b05b922e.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Your name</h2>
+<p>Make sure that you full name "in English" appears as the sender. Don't use your favorite anime character's name or some unmemorable ID (e.g., A90291053@school.edu).</p>
+<video src="https://user-images.githubusercontent.com/987204/127598270-0cee3271-1f30-42c1-9c78-e0e3c25bf568.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Make it clear and structured</h2>
+<p>Emails are not just plain texts. Make the main points stand out using bold/italic fonts. Itemize your talking points to make the email easier to read.</p>
+<video src="https://user-images.githubusercontent.com/987204/127598333-8d5c64fd-2e41-4899-958a-84e4b2ea290a.mp4" controls muted playsinline preload="metadata"></video>
+<h2>Quality</h2>
+<p>For prospective students looking for advisors, remember that your email is a WRITING SAMPLE. If your email is not clear or has lots of errors, it could actually hurt your case. Revise the emails before you send them.</p>
+<video src="https://user-images.githubusercontent.com/987204/127598384-c4f1fc83-e479-4b74-9f6a-1afaa4e70e83.mp4" controls muted playsinline preload="metadata"></video></template>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  document.querySelector(".theme-toggle").addEventListener("click", function () {
+    var t = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = t; localStorage.setItem("theme", t);
+  });
+
+  // fade-in
+  var rev = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { rev.observe(el); });
+
+  // search + topic filter
+  var tips = Array.prototype.slice.call(document.querySelectorAll(".tip"));
+  var input = document.getElementById("tip-search"), count = document.getElementById("tip-count");
+  var cat = "";
+  function filter() {
+    var terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+    tips.forEach(function (t) {
+      var text = t.textContent.toLowerCase();
+      var ok = (!cat || t.dataset.cat === cat) && terms.every(function (w) { return text.indexOf(w) !== -1; });
+      t.hidden = !ok; if (ok) { shown++; t.classList.add("in"); }
+    });
+    document.querySelectorAll(".tip-section").forEach(function (s) { s.hidden = !s.querySelector(".tip:not([hidden])"); });
+    document.querySelectorAll(".tag-bar .tag").forEach(function (b) { b.classList.toggle("active", b.dataset.cat === cat); });
+    count.textContent = shown === tips.length ? tips.length + " tips" : shown + " of " + tips.length;
+    document.querySelector(".empty").style.display = shown ? "none" : "block";
+  }
+  input.addEventListener("input", filter);
+  document.querySelector(".tag-bar").addEventListener("click", function (e) {
+    var b = e.target.closest(".tag"); if (!b) return;
+    cat = cat === b.dataset.cat ? "" : b.dataset.cat; filter();
+  });
+  filter();
+
+  // reader dialog: embeds load only when opened
+  var dlg = document.querySelector("dialog.reader"), body = dlg.querySelector(".reader-body");
+  var loaded = {};
+  function loadScript(src, cb) {
+    if (loaded[src]) return loaded[src] === true ? cb() : loaded[src].push(cb);
+    loaded[src] = [cb];
+    var s = document.createElement("script"); s.src = src; s.async = true; s.charset = "utf-8";
+    s.onload = function () { var q = loaded[src]; loaded[src] = true; q.forEach(function (f) { f(); }); };
+    s.onerror = function () { body.innerHTML = '<p class="loading">Could not load the embed. Use the link above.</p>'; };
+    document.head.appendChild(s);
+  }
+  function open(b) {
+    var k = b.dataset.kind;
+    dlg.querySelector("#reader-title").textContent = b.dataset.title;
+    var src = dlg.querySelector("#reader-src");
+    src.href = b.dataset.url;
+    src.textContent = { x: "Open on X \u2197", bsky: "Open on Bluesky \u2197", article: "View on GitHub \u2197" }[k];
+    body.innerHTML = "";
+    if (k === "article") {
+      body.innerHTML = '<div class="prose"></div>';
+      body.firstChild.appendChild(document.getElementById("article-" + b.dataset.article).content.cloneNode(true));
+    } else if (k === "x") {
+      body.innerHTML = '<p class="loading">Loading thread\u2026</p>';
+      loadScript("https://platform.twitter.com/widgets.js", function () {
+        var box = document.createElement("div");
+        body.appendChild(box);  // must be in the DOM, or the embed iframe never loads
+        window.twttr.widgets.createTweet(b.dataset.id, box, { theme: root.dataset.theme === "dark" ? "dark" : "light", dnt: true, align: "center" })
+          .then(function (el) {
+            var l = body.querySelector(".loading"); if (l) l.remove();
+            if (!el) { body.innerHTML = '<p class="loading">This post could not be embedded. Use the link above.</p>'; return; }
+            body.insertAdjacentHTML("beforeend", '<p class="more"><a target="_blank" rel="noopener" href="' + b.dataset.url + '">Read the full thread on X \u2197</a></p>');
+          });
+      });
+    } else if (k === "bsky") {
+      body.innerHTML = '<blockquote class="bluesky-embed" data-bluesky-uri="' + b.dataset.uri + '"><p class="loading">Loading post\u2026</p></blockquote>';
+      var s = document.createElement("script"); s.src = "https://embed.bsky.app/static/embed.js"; s.async = true; body.appendChild(s);
+    }
+    dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button.tip-open"); if (b) open(b);
+  });
+  dlg.querySelector(".reader-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });  // backdrop
+  dlg.addEventListener("close", function () { body.innerHTML = ""; });
+
+  // banner: a pill opens its tip (in the reader when it can, otherwise jump to its card)
+  function showTip(i) {
+    var card = document.getElementById("tip-" + i);
+    var b = card.querySelector("button.tip-open");
+    if (b) return open(b);
+    if (cat || input.value) { cat = ""; input.value = ""; filter(); }
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+  }
+  var hero = document.querySelector(".tips-hero"), wallEl = hero.querySelector(".wall");
+  wallEl.addEventListener("click", function (e) { var p = e.target.closest(".pill"); if (p) showTip(p.dataset.tip); });
+  hero.querySelector(".surprise").addEventListener("click", function () { showTip(1 + Math.floor(Math.random() * tips.length)); });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hero.addEventListener("pointermove", function (e) {  // gentle parallax
+      var r = hero.getBoundingClientRect();
+      wallEl.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      wallEl.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    hero.addEventListener("pointerleave", function () { wallEl.style.setProperty("--mx", 0); wallEl.style.setProperty("--my", 0); });
+  }
+
+  var top = document.querySelector(".to-top");
+  addEventListener("scroll", function () { top.classList.toggle("show", scrollY > 900); }, { passive: true });
+  top.addEventListener("click", function () { scrollTo({ top: 0 }); });
+})();
+</script>
+</body>
+</html>
