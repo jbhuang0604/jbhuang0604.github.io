@@ -108,19 +108,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- hero ---------- */
 .hero {
-  display: grid; grid-template-columns: 220px 1fr minmax(320px, 460px); gap: 40px; align-items: center;
+  display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center;
   padding: 56px 0 24px;
-}
-.hero-video { margin: 0; }
-.hero-video iframe, .hero-video .yt {
-  width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: var(--radius);
-  box-shadow: var(--shadow); background: var(--bg-soft); display: block;
-}
-.hero-video figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
-/* medium screens: video drops under the intro, full width */
-@media (max-width: 1180px) {
-  .hero { grid-template-columns: 220px 1fr; }
-  .hero-video { grid-column: 1 / -1; max-width: 720px; }
 }
 .avatar {
   width: 220px; height: 220px; object-fit: cover; border-radius: 24px;
@@ -230,6 +219,21 @@ a.pill {
 }
 a.pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .pub-body br + a.pill, .pub-body p > a.pill:first-of-type { margin-left: 0; }
+/* TL;DR: native <details>, collapsed by default */
+.tldr { margin-top: 10px; }
+.tldr summary {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
+  font-size: 13px; font-weight: 600; color: var(--accent); padding: 3px 11px;
+  border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.tldr summary::-webkit-details-marker { display: none; }
+.tldr summary::after { content: "\25B8"; transition: transform .15s; }
+.tldr[open] summary::after { transform: rotate(90deg); }
+.tldr summary:hover, .tldr summary:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.pub-body .tldr p {
+  margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent);
+  background: var(--bg-soft); border-radius: 0 8px 8px 0; color: var(--text); font-size: 14px; line-height: 1.5;
+}
 mark { background: color-mix(in srgb, #ffd54a 55%, transparent); color: inherit; border-radius: 2px; }
 .empty { color: var(--muted); padding: 24px 0; display: none; }
 .tag-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
@@ -378,6 +382,13 @@ button.tag.active { background: var(--accent); border-color: var(--accent); colo
 }
 .tip:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .tip[hidden] { display: none; }
+.tip-meta { display: flex; align-items: center; gap: 12px; }
+.tip-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none; font-size: 24px; line-height: 1;
+  border-radius: 12px; background: hsl(var(--h) 85% 55% / .14); box-shadow: inset 0 0 0 1px hsl(var(--h) 70% 50% / .25);
+  transition: transform .2s;
+}
+.tip:hover .tip-icon { transform: scale(1.08) rotate(-4deg); }
 .tip h3 { font-size: 17px; line-height: 1.35; flex: 1; }
 .tip h3 a { color: var(--text); }
 .kind { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
@@ -449,308 +460,308 @@ dialog.reader::backdrop { background: rgba(10, 12, 16, .55); backdrop-filter: bl
   <div class="row"><input id="tip-search" type="search" placeholder="Search tips…" aria-label="Search tips" /><span id="tip-count"></span></div>
   <div class="tag-bar" role="toolbar" aria-label="Filter by topic"><button type="button" class="tag active" data-cat="">All<span class="n">76</span></button><button type="button" class="tag" data-cat="doing-research" style="--h:210">Doing Research<span class="n">10</span></button><button type="button" class="tag" data-cat="working-with-your-mentors" style="--h:246">Working with your mentors<span class="n">6</span></button><button type="button" class="tag" data-cat="writing" style="--h:282">Writing<span class="n">11</span></button><button type="button" class="tag" data-cat="presentation" style="--h:318">Presentation<span class="n">9</span></button><button type="button" class="tag" data-cat="poster-presentation" style="--h:354">Poster Presentation<span class="n">3</span></button><button type="button" class="tag" data-cat="communication" style="--h:30">Communication<span class="n">9</span></button><button type="button" class="tag" data-cat="career" style="--h:66">Career<span class="n">18</span></button><button type="button" class="tag" data-cat="productivity" style="--h:102">Productivity<span class="n">5</span></button><button type="button" class="tag" data-cat="networking" style="--h:138">Networking<span class="n">4</span></button><button type="button" class="tag" data-cat="financial" style="--h:174">Financial<span class="n">1</span></button></div>
 </div>
-<section class="tip-section" id="doing-research" data-cat="doing-research"><div class="section-head"><h2>Doing Research</h2><span class="count">10</span></div><div class="tips"><article class="tip reveal" id="tip-1" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+<section class="tip-section" id="doing-research" data-cat="doing-research"><div class="section-head"><h2>Doing Research</h2><span class="count">10</span></div><div class="tips"><article class="tip reveal" id="tip-1" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📈</span><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
   <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/steady-progress.md" target="_blank" rel="noopener">How to make steady research progress?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to make steady research progress?" data-article="steady-progress" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/steady-progress.md">Read article</button></div>
-</article><article class="tip reveal" id="tip-2" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-2" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🧪</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1647098218172252160" target="_blank" rel="noopener">How to do experiments?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to do experiments?" data-id="1647098218172252160" data-url="https://x.com/jbhuang0604/status/1647098218172252160">Read thread</button></div>
-</article><article class="tip reveal" id="tip-3" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-3" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🧗</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1717381151508054029" target="_blank" rel="noopener">How to get unstuck?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to get unstuck?" data-id="1717381151508054029" data-url="https://x.com/jbhuang0604/status/1717381151508054029">Read thread</button></div>
-</article><article class="tip reveal" id="tip-4" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-4" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🧭</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1628521223838654464" target="_blank" rel="noopener">How to decide what to work on?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to decide what to work on?" data-id="1628521223838654464" data-url="https://x.com/jbhuang0604/status/1628521223838654464">Read thread</button></div>
-</article><article class="tip reveal" id="tip-5" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-5" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📚</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1426039195542360070" target="_blank" rel="noopener">How to keep track of literature?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to keep track of literature?" data-id="1426039195542360070" data-url="https://x.com/jbhuang0604/status/1426039195542360070">Read thread</button></div>
-</article><article class="tip reveal" id="tip-6" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-6" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">💡</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1423499757591400448" target="_blank" rel="noopener">How to come up with research ideas?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to come up with research ideas?" data-id="1423499757591400448" data-url="https://x.com/jbhuang0604/status/1423499757591400448">Read thread</button></div>
-</article><article class="tip reveal" id="tip-7" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-7" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🩹</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1443248831102136333" target="_blank" rel="noopener">How to cope with paper rejection?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to cope with paper rejection?" data-id="1443248831102136333" data-url="https://x.com/jbhuang0604/status/1443248831102136333">Read thread</button></div>
-</article><article class="tip reveal" id="tip-8" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Slides</span></div>
+</article><article class="tip reveal" id="tip-8" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🥷</span><span class="kind kind-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Slides</span></div>
   <h3><a href="https://www.dropbox.com/s/2s0wt4uxv9vk3gb/2022_11_18%20Guest_lecture_Harvard.pptx?dl=0" target="_blank" rel="noopener">The Road to Becoming an AI Ninja (guest lecture at Harvard University)</a></h3>
   <div class="tip-actions"><a class="tip-open" href="https://www.dropbox.com/s/2s0wt4uxv9vk3gb/2022_11_18%20Guest_lecture_Harvard.pptx?dl=0" target="_blank" rel="noopener">Open slides &nearr;</a></div>
-</article><article class="tip reveal" id="tip-9" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-bsky"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5.2 3.3C7.9 5.3 10.8 9.4 12 11.7c1.2-2.3 4.1-6.4 6.8-8.4 1.9-1.4 5.1-2.6 5.1 1 0 .7-.4 6-.7 6.8-.8 3-3.9 3.7-6.6 3.3 4.7.8 5.9 3.5 3.3 6.1-4.9 5-7-1.3-7.6-2.9l-.3-.8-.3.8c-.6 1.6-2.7 7.9-7.6 2.9-2.6-2.6-1.4-5.3 3.3-6.1-2.7.4-5.8-.3-6.6-3.3C.6 10.3.2 5 .2 4.3c0-3.6 3.1-2.4 5-1z"/></svg>Bluesky post</span></div>
+</article><article class="tip reveal" id="tip-9" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🚀</span><span class="kind kind-bsky"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5.2 3.3C7.9 5.3 10.8 9.4 12 11.7c1.2-2.3 4.1-6.4 6.8-8.4 1.9-1.4 5.1-2.6 5.1 1 0 .7-.4 6-.7 6.8-.8 3-3.9 3.7-6.6 3.3 4.7.8 5.9 3.5 3.3 6.1-4.9 5-7-1.3-7.6-2.9l-.3-.8-.3.8c-.6 1.6-2.7 7.9-7.6 2.9-2.6-2.6-1.4-5.3 3.3-6.1-2.7.4-5.8-.3-6.6-3.3C.6 10.3.2 5 .2 4.3c0-3.6 3.1-2.4 5-1z"/></svg>Bluesky post</span></div>
   <h3><a href="https://bsky.app/profile/jbhuang0604.bsky.social/post/3lcbmsfnzm224" target="_blank" rel="noopener">How to Drive Your Research Forward</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="bsky" data-title="How to Drive Your Research Forward" data-uri="at://did:plc:medlwnut6g2efyoas543imbq/app.bsky.feed.post/3lcbmsfnzm224" data-url="https://bsky.app/profile/jbhuang0604.bsky.social/post/3lcbmsfnzm224">Read post</button></div>
-</article><article class="tip reveal" id="tip-10" data-cat="doing-research">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-10" data-cat="doing-research" style="--h:210">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🔖</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1997882311790968896" target="_blank" rel="noopener">How to Get Citations?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to Get Citations?" data-id="1997882311790968896" data-url="https://x.com/jbhuang0604/status/1997882311790968896">Read thread</button></div>
-</article></div></section><section class="tip-section" id="working-with-your-mentors" data-cat="working-with-your-mentors"><div class="section-head"><h2>Working with your mentors</h2><span class="count">6</span></div><div class="tips"><article class="tip reveal" id="tip-11" data-cat="working-with-your-mentors">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="working-with-your-mentors" data-cat="working-with-your-mentors"><div class="section-head"><h2>Working with your mentors</h2><span class="count">6</span></div><div class="tips"><article class="tip reveal" id="tip-11" data-cat="working-with-your-mentors" style="--h:246">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📊</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1453378296608137229" target="_blank" rel="noopener">How to share progress with your mentors/collaborators?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to share progress with your mentors/collaborators?" data-id="1453378296608137229" data-url="https://x.com/jbhuang0604/status/1453378296608137229">Read thread</button></div>
-</article><article class="tip reveal" id="tip-12" data-cat="working-with-your-mentors">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-12" data-cat="working-with-your-mentors" style="--h:246">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🤝</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1653614931202195458" target="_blank" rel="noopener">How to meet with your advisor?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to meet with your advisor?" data-id="1653614931202195458" data-url="https://x.com/jbhuang0604/status/1653614931202195458">Read thread</button></div>
-</article><article class="tip reveal" id="tip-13" data-cat="working-with-your-mentors">
-  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+</article><article class="tip reveal" id="tip-13" data-cat="working-with-your-mentors" style="--h:246">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🧑‍🏫</span><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
   <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/working-with-mentor.md" target="_blank" rel="noopener">How to work with my mentors effectively?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to work with my mentors effectively?" data-article="working-with-mentor" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/working-with-mentor.md">Read article</button></div>
-</article><article class="tip reveal" id="tip-14" data-cat="working-with-your-mentors">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-14" data-cat="working-with-your-mentors" style="--h:246">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">👥</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1546361365778022400" target="_blank" rel="noopener">How to work with your advisor?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to work with your advisor?" data-id="1546361365778022400" data-url="https://x.com/jbhuang0604/status/1546361365778022400">Read thread</button></div>
-</article><article class="tip reveal" id="tip-15" data-cat="working-with-your-mentors">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-15" data-cat="working-with-your-mentors" style="--h:246">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">⏳</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1665183152887808000" target="_blank" rel="noopener">How to work with a busy advisor?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to work with a busy advisor?" data-id="1665183152887808000" data-url="https://x.com/jbhuang0604/status/1665183152887808000">Read thread</button></div>
-</article><article class="tip reveal" id="tip-16" data-cat="working-with-your-mentors">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-16" data-cat="working-with-your-mentors" style="--h:246">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🦉</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1563740402657775618" target="_blank" rel="noopener">How to work with your senior advisor?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to work with your senior advisor?" data-id="1563740402657775618" data-url="https://x.com/jbhuang0604/status/1563740402657775618">Read thread</button></div>
-</article></div></section><section class="tip-section" id="writing" data-cat="writing"><div class="section-head"><h2>Writing</h2><span class="count">11</span></div><div class="tips"><article class="tip reveal" id="tip-17" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="writing" data-cat="writing"><div class="section-head"><h2>Writing</h2><span class="count">11</span></div><div class="tips"><article class="tip reveal" id="tip-17" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">✍️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1638029709073166336" target="_blank" rel="noopener">How to write the Introduction?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write the Introduction?" data-id="1638029709073166336" data-url="https://x.com/jbhuang0604/status/1638029709073166336">Read thread</button></div>
-</article><article class="tip reveal" id="tip-18" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+</article><article class="tip reveal" id="tip-18" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🔗</span><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
   <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/related-work.md" target="_blank" rel="noopener">How to write the Related Work?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to write the Related Work?" data-article="related-work" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/related-work.md">Read article</button></div>
-</article><article class="tip reveal" id="tip-19" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+</article><article class="tip reveal" id="tip-19" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📖</span><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
   <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/paper-writing.md" target="_blank" rel="noopener">How to write papers that are easy to read?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to write papers that are easy to read?" data-article="paper-writing" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/paper-writing.md">Read article</button></div>
-</article><article class="tip reveal" id="tip-20" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-20" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">✨</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1437443017510621185" target="_blank" rel="noopener">How to write a paper that looks like a good one?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write a paper that looks like a good one?" data-id="1437443017510621185" data-url="https://x.com/jbhuang0604/status/1437443017510621185">Read thread</button></div>
-</article><article class="tip reveal" id="tip-21" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-21" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">✂️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1437931004451250176" target="_blank" rel="noopener">How to write clear and concise sentences?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write clear and concise sentences?" data-id="1437931004451250176" data-url="https://x.com/jbhuang0604/status/1437931004451250176">Read thread</button></div>
-</article><article class="tip reveal" id="tip-22" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-22" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🎨</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1665738070002483201" target="_blank" rel="noopener">How to draw an overview figure?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to draw an overview figure?" data-id="1665738070002483201" data-url="https://x.com/jbhuang0604/status/1665738070002483201">Read thread</button></div>
-</article><article class="tip reveal" id="tip-23" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-23" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📋</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1626372600824844289" target="_blank" rel="noopener">How to create a good table?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to create a good table?" data-id="1626372600824844289" data-url="https://x.com/jbhuang0604/status/1626372600824844289">Read thread</button></div>
-</article><article class="tip reveal" id="tip-24" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-24" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">➗</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1643118681960923137" target="_blank" rel="noopener">How to write math in a paper?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write math in a paper?" data-id="1643118681960923137" data-url="https://x.com/jbhuang0604/status/1643118681960923137">Read thread</button></div>
-</article><article class="tip reveal" id="tip-25" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-25" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">✉️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1387148974377865219" target="_blank" rel="noopener">How to prepare journal response letter?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare journal response letter?" data-id="1387148974377865219" data-url="https://x.com/jbhuang0604/status/1387148974377865219">Read thread</button></div>
-</article><article class="tip reveal" id="tip-26" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-26" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📎</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1592563395936817154" target="_blank" rel="noopener">How to prepare supplementary material?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare supplementary material?" data-id="1592563395936817154" data-url="https://x.com/jbhuang0604/status/1592563395936817154">Read thread</button></div>
-</article><article class="tip reveal" id="tip-27" data-cat="writing">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-27" data-cat="writing" style="--h:282">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📑</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1672342931473137664" target="_blank" rel="noopener">How to cite papers?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to cite papers?" data-id="1672342931473137664" data-url="https://x.com/jbhuang0604/status/1672342931473137664">Read thread</button></div>
-</article></div></section><section class="tip-section" id="presentation" data-cat="presentation"><div class="section-head"><h2>Presentation</h2><span class="count">9</span></div><div class="tips"><article class="tip reveal" id="tip-28" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="presentation" data-cat="presentation"><div class="section-head"><h2>Presentation</h2><span class="count">9</span></div><div class="tips"><article class="tip reveal" id="tip-28" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🎬</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1548882661581754370" target="_blank" rel="noopener">How to start a presentation?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to start a presentation?" data-id="1548882661581754370" data-url="https://x.com/jbhuang0604/status/1548882661581754370">Read thread</button></div>
-</article><article class="tip reveal" id="tip-29" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-29" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🏁</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1549959041908150275" target="_blank" rel="noopener">How to end a presentation?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to end a presentation?" data-id="1549959041908150275" data-url="https://x.com/jbhuang0604/status/1549959041908150275">Read thread</button></div>
-</article><article class="tip reveal" id="tip-30" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-30" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🙋</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1553583984948531205" target="_blank" rel="noopener">How to handle questions in a presentation?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to handle questions in a presentation?" data-id="1553583984948531205" data-url="https://x.com/jbhuang0604/status/1553583984948531205">Read thread</button></div>
-</article><article class="tip reveal" id="tip-31" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-31" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📉</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1506101759911116809" target="_blank" rel="noopener">How to present a line plot?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to present a line plot?" data-id="1506101759911116809" data-url="https://x.com/jbhuang0604/status/1506101759911116809">Read thread</button></div>
-</article><article class="tip reveal" id="tip-32" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-32" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🖥️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1397058827405742085" target="_blank" rel="noopener">How to prepare your presentation slides?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare your presentation slides?" data-id="1397058827405742085" data-url="https://x.com/jbhuang0604/status/1397058827405742085">Read thread</button></div>
-</article><article class="tip reveal" id="tip-33" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-33" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🗂️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1509033327981965313" target="_blank" rel="noopener">How to organize your talk?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to organize your talk?" data-id="1509033327981965313" data-url="https://x.com/jbhuang0604/status/1509033327981965313">Read thread</button></div>
-</article><article class="tip reveal" id="tip-34" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-34" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🖌️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1865199644415832424" target="_blank" rel="noopener">How to design your presentation?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to design your presentation?" data-id="1865199644415832424" data-url="https://x.com/jbhuang0604/status/1865199644415832424">Read thread</button></div>
-</article><article class="tip reveal" id="tip-35" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-35" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">⚠️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1866987294894231756" target="_blank" rel="noopener">How to avoid common mistakes in your presentation?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to avoid common mistakes in your presentation?" data-id="1866987294894231756" data-url="https://x.com/jbhuang0604/status/1866987294894231756">Read thread</button></div>
-</article><article class="tip reveal" id="tip-36" data-cat="presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-36" data-cat="presentation" style="--h:318">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📜</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1983579012476621192" target="_blank" rel="noopener">How to structure your talk with a story?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to structure your talk with a story?" data-id="1983579012476621192" data-url="https://x.com/jbhuang0604/status/1983579012476621192">Read thread</button></div>
-</article></div></section><section class="tip-section" id="poster-presentation" data-cat="poster-presentation"><div class="section-head"><h2>Poster Presentation</h2><span class="count">3</span></div><div class="tips"><article class="tip reveal" id="tip-37" data-cat="poster-presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="poster-presentation" data-cat="poster-presentation"><div class="section-head"><h2>Poster Presentation</h2><span class="count">3</span></div><div class="tips"><article class="tip reveal" id="tip-37" data-cat="poster-presentation" style="--h:354">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🪧</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1438948793718804486" target="_blank" rel="noopener">How to make a research poster?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to make a research poster?" data-id="1438948793718804486" data-url="https://x.com/jbhuang0604/status/1438948793718804486">Read thread</button></div>
-</article><article class="tip reveal" id="tip-38" data-cat="poster-presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-38" data-cat="poster-presentation" style="--h:354">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🗣️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1518097856325996545" target="_blank" rel="noopener">How to present a poster at a conference?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to present a poster at a conference?" data-id="1518097856325996545" data-url="https://x.com/jbhuang0604/status/1518097856325996545">Read thread</button></div>
-</article><article class="tip reveal" id="tip-39" data-cat="poster-presentation">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-39" data-cat="poster-presentation" style="--h:354">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🔄</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1974198882906325054" target="_blank" rel="noopener">How to revise an academic poster?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to revise an academic poster?" data-id="1974198882906325054" data-url="https://x.com/jbhuang0604/status/1974198882906325054">Read thread</button></div>
-</article></div></section><section class="tip-section" id="communication" data-cat="communication"><div class="section-head"><h2>Communication</h2><span class="count">9</span></div><div class="tips"><article class="tip reveal" id="tip-40" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="communication" data-cat="communication"><div class="section-head"><h2>Communication</h2><span class="count">9</span></div><div class="tips"><article class="tip reveal" id="tip-40" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🎥</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1752768310087737588" target="_blank" rel="noopener">How to present your work via videos?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to present your work via videos?" data-id="1752768310087737588" data-url="https://x.com/jbhuang0604/status/1752768310087737588">Read thread</button></div>
-</article><article class="tip reveal" id="tip-41" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-41" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📣</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1379448897823776769" target="_blank" rel="noopener">How to disseminate your research?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to disseminate your research?" data-id="1379448897823776769" data-url="https://x.com/jbhuang0604/status/1379448897823776769">Read thread</button></div>
-</article><article class="tip reveal" id="tip-42" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-42" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">❓</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1472808608874352641" target="_blank" rel="noopener">How to ask research questions?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to ask research questions?" data-id="1472808608874352641" data-url="https://x.com/jbhuang0604/status/1472808608874352641">Read thread</button></div>
-</article><article class="tip reveal" id="tip-43" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-43" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🪧</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1438948793718804486" target="_blank" rel="noopener">How to make a research poster?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to make a research poster?" data-id="1438948793718804486" data-url="https://x.com/jbhuang0604/status/1438948793718804486">Read thread</button></div>
-</article><article class="tip reveal" id="tip-44" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-44" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">💬</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1515912622721355781" target="_blank" rel="noopener">How to improve asynchronous communication?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to improve asynchronous communication?" data-id="1515912622721355781" data-url="https://x.com/jbhuang0604/status/1515912622721355781">Read thread</button></div>
-</article><article class="tip reveal" id="tip-45" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-45" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🔍</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1520615196498214913" target="_blank" rel="noopener">How to communicate clearly?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to communicate clearly?" data-id="1520615196498214913" data-url="https://x.com/jbhuang0604/status/1520615196498214913">Read thread</button></div>
-</article><article class="tip reveal" id="tip-46" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-46" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📅</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1528566229505650691" target="_blank" rel="noopener">How to set up a good calendar invite?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to set up a good calendar invite?" data-id="1528566229505650691" data-url="https://x.com/jbhuang0604/status/1528566229505650691">Read thread</button></div>
-</article><article class="tip reveal" id="tip-47" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-47" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🧠</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1611588521440976898" target="_blank" rel="noopener">How to get remembered?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to get remembered?" data-id="1611588521440976898" data-url="https://x.com/jbhuang0604/status/1611588521440976898">Read thread</button></div>
-</article><article class="tip reveal" id="tip-48" data-cat="communication">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-48" data-cat="communication" style="--h:30">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🗓️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1866260228150337632" target="_blank" rel="noopener">How to schedule a meeting?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to schedule a meeting?" data-id="1866260228150337632" data-url="https://x.com/jbhuang0604/status/1866260228150337632">Read thread</button></div>
-</article></div></section><section class="tip-section" id="career" data-cat="career"><div class="section-head"><h2>Career</h2><span class="count">18</span></div><div class="tips"><article class="tip reveal" id="tip-49" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="career" data-cat="career"><div class="section-head"><h2>Career</h2><span class="count">18</span></div><div class="tips"><article class="tip reveal" id="tip-49" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📄</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1433651068282540033" target="_blank" rel="noopener">How to prepare your Curriculum Vitae?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare your Curriculum Vitae?" data-id="1433651068282540033" data-url="https://x.com/jbhuang0604/status/1433651068282540033">Read thread</button></div>
-</article><article class="tip reveal" id="tip-50" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-50" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🔎</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1438337355031719941" target="_blank" rel="noopener">How to find a research internship?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to find a research internship?" data-id="1438337355031719941" data-url="https://x.com/jbhuang0604/status/1438337355031719941">Read thread</button></div>
-</article><article class="tip reveal" id="tip-51" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-51" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">💼</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1505734716657438724" target="_blank" rel="noopener">How to intern?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to intern?" data-id="1505734716657438724" data-url="https://x.com/jbhuang0604/status/1505734716657438724">Read thread</button></div>
-</article><article class="tip reveal" id="tip-52" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-52" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🚪</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1627191986091438080" target="_blank" rel="noopener">How to find research opportunities?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to find research opportunities?" data-id="1627191986091438080" data-url="https://x.com/jbhuang0604/status/1627191986091438080">Read thread</button></div>
-</article><article class="tip reveal" id="tip-53" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-53" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🎓</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1482238901595127808" target="_blank" rel="noopener">How to prepare for a graduate school interview?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare for a graduate school interview?" data-id="1482238901595127808" data-url="https://x.com/jbhuang0604/status/1482238901595127808">Read thread</button></div>
-</article><article class="tip reveal" id="tip-54" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-54" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📬</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1472410988322377732" target="_blank" rel="noopener">How to improve graduate application after submission?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to improve graduate application after submission?" data-id="1472410988322377732" data-url="https://x.com/jbhuang0604/status/1472410988322377732">Read thread</button></div>
-</article><article class="tip reveal" id="tip-55" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-55" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🎯</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1425204888301150208" target="_blank" rel="noopener">How do I maximize my chance for PhD programs?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How do I maximize my chance for PhD programs?" data-id="1425204888301150208" data-url="https://x.com/jbhuang0604/status/1425204888301150208">Read thread</button></div>
-</article><article class="tip reveal" id="tip-56" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-56" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">💌</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1522072974068703233" target="_blank" rel="noopener">How to ask for a letter of recommendation?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to ask for a letter of recommendation?" data-id="1522072974068703233" data-url="https://x.com/jbhuang0604/status/1522072974068703233">Read thread</button></div>
-</article><article class="tip reveal" id="tip-57" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-57" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🌱</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1523505108318924802" target="_blank" rel="noopener">How to survive the first year of PhD?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to survive the first year of PhD?" data-id="1523505108318924802" data-url="https://x.com/jbhuang0604/status/1523505108318924802">Read thread</button></div>
-</article><article class="tip reveal" id="tip-58" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-58" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📞</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1852505510035026086" target="_blank" rel="noopener">How to prepare a phone interview for faculty positions?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to prepare a phone interview for faculty positions?" data-id="1852505510035026086" data-url="https://x.com/jbhuang0604/status/1852505510035026086">Read thread</button></div>
-</article><article class="tip reveal" id="tip-59" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-59" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🏛️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1533302893364789257" target="_blank" rel="noopener">How to get a tenure-track faculty job?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to get a tenure-track faculty job?" data-id="1533302893364789257" data-url="https://x.com/jbhuang0604/status/1533302893364789257">Read thread</button></div>
-</article><article class="tip reveal" id="tip-60" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-60" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📧</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1592024757062750209" target="_blank" rel="noopener">How to email faculty as a prospective student?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to email faculty as a prospective student?" data-id="1592024757062750209" data-url="https://x.com/jbhuang0604/status/1592024757062750209">Read thread</button></div>
-</article><article class="tip reveal" id="tip-61" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Slides</span></div>
+</article><article class="tip reveal" id="tip-61" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🦄</span><span class="kind kind-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Slides</span></div>
   <h3><a href="https://www.dropbox.com/s/avkflol8mx99c7e/2022_12_05%20Academic%20Job%20workshop.pptx?dl=0" target="_blank" rel="noopener">Fantastic Faculty Jobs and How to Get Them?</a></h3>
   <div class="tip-actions"><a class="tip-open" href="https://www.dropbox.com/s/avkflol8mx99c7e/2022_12_05%20Academic%20Job%20workshop.pptx?dl=0" target="_blank" rel="noopener">Open slides &nearr;</a></div>
-</article><article class="tip reveal" id="tip-62" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-62" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🧑‍🔬</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1636597849130450948" target="_blank" rel="noopener">How to find a good PhD advisor?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to find a good PhD advisor?" data-id="1636597849130450948" data-url="https://x.com/jbhuang0604/status/1636597849130450948">Read thread</button></div>
-</article><article class="tip reveal" id="tip-63" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-63" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📨</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1694789023175266553" target="_blank" rel="noopener">How to write an email to a potential advisor?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to write an email to a potential advisor?" data-id="1694789023175266553" data-url="https://x.com/jbhuang0604/status/1694789023175266553">Read thread</button></div>
-</article><article class="tip reveal" id="tip-64" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-64" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🎤</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1704969868301201723" target="_blank" rel="noopener">How to invite yourself to give a talk?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to invite yourself to give a talk?" data-id="1704969868301201723" data-url="https://x.com/jbhuang0604/status/1704969868301201723">Read thread</button></div>
-</article><article class="tip reveal" id="tip-65" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-65" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🌟</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1704714420989862299" target="_blank" rel="noopener">How to get people to know you?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to get people to know you?" data-id="1704714420989862299" data-url="https://x.com/jbhuang0604/status/1704714420989862299">Read thread</button></div>
-</article><article class="tip reveal" id="tip-66" data-cat="career">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-66" data-cat="career" style="--h:66">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🛡️</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1896673265378308497" target="_blank" rel="noopener">How to schedule your defense?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to schedule your defense?" data-id="1896673265378308497" data-url="https://x.com/jbhuang0604/status/1896673265378308497">Read thread</button></div>
-</article></div></section><section class="tip-section" id="productivity" data-cat="productivity"><div class="section-head"><h2>Productivity</h2><span class="count">5</span></div><div class="tips"><article class="tip reveal" id="tip-67" data-cat="productivity">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="productivity" data-cat="productivity"><div class="section-head"><h2>Productivity</h2><span class="count">5</span></div><div class="tips"><article class="tip reveal" id="tip-67" data-cat="productivity" style="--h:102">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">⏰</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1430003911037947904" target="_blank" rel="noopener">How to manage your time?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to manage your time?" data-id="1430003911037947904" data-url="https://x.com/jbhuang0604/status/1430003911037947904">Read thread</button></div>
-</article><article class="tip reveal" id="tip-68" data-cat="productivity">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-68" data-cat="productivity" style="--h:102">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">⚡</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1430003911037947904" target="_blank" rel="noopener">How to be productive?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to be productive?" data-id="1430003911037947904" data-url="https://x.com/jbhuang0604/status/1430003911037947904">Read thread</button></div>
-</article><article class="tip reveal" id="tip-69" data-cat="productivity">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-69" data-cat="productivity" style="--h:102">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🔁</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1570131220499148800" target="_blank" rel="noopener">How to develop a productive routine?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to develop a productive routine?" data-id="1570131220499148800" data-url="https://x.com/jbhuang0604/status/1570131220499148800">Read thread</button></div>
-</article><article class="tip reveal" id="tip-70" data-cat="productivity">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-70" data-cat="productivity" style="--h:102">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🤹</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1643454248229785604" target="_blank" rel="noopener">How to multitask?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to multitask?" data-id="1643454248229785604" data-url="https://x.com/jbhuang0604/status/1643454248229785604">Read thread</button></div>
-</article><article class="tip reveal" id="tip-71" data-cat="productivity">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-71" data-cat="productivity" style="--h:102">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🛑</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1665218942611124225" target="_blank" rel="noopener">How to know when to stop working on a project?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to know when to stop working on a project?" data-id="1665218942611124225" data-url="https://x.com/jbhuang0604/status/1665218942611124225">Read thread</button></div>
-</article></div></section><section class="tip-section" id="networking" data-cat="networking"><div class="section-head"><h2>Networking</h2><span class="count">4</span></div><div class="tips"><article class="tip reveal" id="tip-72" data-cat="networking">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="networking" data-cat="networking"><div class="section-head"><h2>Networking</h2><span class="count">4</span></div><div class="tips"><article class="tip reveal" id="tip-72" data-cat="networking" style="--h:138">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🍻</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1517352789780934656" target="_blank" rel="noopener">How to network in a in-person conference?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to network in a in-person conference?" data-id="1517352789780934656" data-url="https://x.com/jbhuang0604/status/1517352789780934656">Read thread</button></div>
-</article><article class="tip reveal" id="tip-73" data-cat="networking">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-73" data-cat="networking" style="--h:138">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🌐</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1446692346800873477" target="_blank" rel="noopener">How to network in a virtual conference?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to network in a virtual conference?" data-id="1446692346800873477" data-url="https://x.com/jbhuang0604/status/1446692346800873477">Read thread</button></div>
-</article><article class="tip reveal" id="tip-74" data-cat="networking">
-  <div class="tip-meta"><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
+</article><article class="tip reveal" id="tip-74" data-cat="networking" style="--h:138">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🧊</span><span class="kind kind-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Article</span></div>
   <h3><a href="https://github.com/jbhuang0604/awesome-tips/blob/master/cold-emails.md" target="_blank" rel="noopener">How to write good cold emails?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="article" data-title="How to write good cold emails?" data-article="cold-emails" data-url="https://github.com/jbhuang0604/awesome-tips/blob/master/cold-emails.md">Read article</button></div>
-</article><article class="tip reveal" id="tip-75" data-cat="networking">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article><article class="tip reveal" id="tip-75" data-cat="networking" style="--h:138">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">📥</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1441548826645602309" target="_blank" rel="noopener">How do I get professors to answer my emails?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How do I get professors to answer my emails?" data-id="1441548826645602309" data-url="https://x.com/jbhuang0604/status/1441548826645602309">Read thread</button></div>
-</article></div></section><section class="tip-section" id="financial" data-cat="financial"><div class="section-head"><h2>Financial</h2><span class="count">1</span></div><div class="tips"><article class="tip reveal" id="tip-76" data-cat="financial">
-  <div class="tip-meta"><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
+</article></div></section><section class="tip-section" id="financial" data-cat="financial"><div class="section-head"><h2>Financial</h2><span class="count">1</span></div><div class="tips"><article class="tip reveal" id="tip-76" data-cat="financial" style="--h:174">
+  <div class="tip-meta"><span class="tip-icon" aria-hidden="true">🐖</span><span class="kind kind-x"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zM17.8 20h1.7L6.3 3.9H4.5z"/></svg>Thread on X</span></div>
   <h3><a href="https://x.com/jbhuang0604/status/1510479669962940416" target="_blank" rel="noopener">How to save for retirement as a graduate student (in the US)?</a></h3>
   <div class="tip-actions"><button type="button" class="tip-open" data-kind="x" data-title="How to save for retirement as a graduate student (in the US)?" data-id="1510479669962940416" data-url="https://x.com/jbhuang0604/status/1510479669962940416">Read thread</button></div>
 </article></div></section>
