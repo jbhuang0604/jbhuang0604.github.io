@@ -17,34 +17,34 @@
 <style>
 :root {
   --bg: #ffffff;
-  --bg-soft: #f5f6f8;
+  --bg-soft: #f4f5f7;
   --card: #ffffff;
-  --text: #1c1d21;
-  --muted: #5d6270;
-  --line: #e4e6eb;
-  --accent: #224b8d;
-  --accent-soft: rgba(34, 75, 141, 0.08);
-  --link: #1f56b5;
+  --text: #121317;
+  --muted: #5b606c;
+  --line: #e2e4e9;
+  --accent: #1f4fc4;
+  --accent-soft: rgba(31, 79, 196, 0.07);
+  --link: #1f4fc4;
   --award: #b4531f;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06);
-  --radius: 14px;
+  --shadow: 0 12px 40px rgba(16, 24, 40, 0.12);
+  --radius: 16px;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --maxw: 1680px;
-  --gutter: clamp(16px, 4vw, 48px);
+  --gutter: clamp(16px, 4vw, 56px);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #0d0e11;
-  --bg-soft: #15171c;
-  --card: #16181d;
-  --text: #e8e9ec;
-  --muted: #9aa0ad;
-  --line: #262931;
+  --bg: #0e0f12;
+  --bg-soft: #181a1f;
+  --card: #181a1f;
+  --text: #ececee;
+  --muted: #9a9fab;
+  --line: #282b33;
   --accent: #8fb3ff;
-  --accent-soft: rgba(143, 179, 255, 0.1);
+  --accent-soft: rgba(143, 179, 255, 0.09);
   --link: #8fb3ff;
   --award: #f0a46c;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }
 
@@ -61,15 +61,16 @@ body {
   transition: background-color .25s, color .25s;
 }
 a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 2px; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
 img, video, iframe { max-width: 100%; display: block; }
-h1, h2, h3, h4 { line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; letter-spacing: -0.015em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 
 /* ---------- top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid var(--line);
@@ -78,123 +79,184 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
   max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter);
   height: 60px; display: flex; align-items: center; gap: 24px;
 }
-.brand { font-weight: 700; font-size: 17px; color: var(--text); white-space: nowrap; }
+.brand { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a {
   color: var(--muted); font-size: 14px; padding: 6px 12px; border-radius: 999px;
   white-space: nowrap; transition: color .15s, background .15s;
 }
-.nav a:hover { color: var(--text); background: var(--bg-soft); text-decoration: none; }
-.nav a.active { color: var(--accent); background: var(--accent-soft); }
+.nav a:hover { color: var(--text); text-decoration: none; }
+.nav a.active { color: var(--bg); background: var(--text); }
 .theme-toggle {
-  flex: none; width: 38px; height: 38px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--card); color: var(--text);
-  display: grid; place-items: center; cursor: pointer; transition: transform .2s, background .2s;
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  border: 0; background: var(--bg-soft); color: var(--text);
+  display: grid; place-items: center; cursor: pointer; transition: transform .2s;
 }
-.theme-toggle:hover { transform: rotate(-15deg); background: var(--bg-soft); }
-.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle:hover { transform: rotate(-15deg); }
+.theme-toggle svg { width: 17px; height: 17px; }
 [data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
 
 /* ---------- layout ---------- */
 main { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: 56px 0 8px; }
-.section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
-.section-head h2 { font-size: 28px; font-weight: 700; }
-.section-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.section-body > h3 { font-size: 18px; margin: 28px 0 12px; color: var(--text); }
+.section { padding: clamp(56px, 7vw, 104px) 0 0; }
+.section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+.section-head h2 { font-size: clamp(27px, 2.6vw, 38px); font-weight: 700; letter-spacing: -0.03em; }
+.section-body > h3 { font-size: 17px; margin: 32px 0 12px; }
 .section-body > h3:first-child { margin-top: 0; }
 
-/* ---------- hero ---------- */
-.hero {
-  display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center;
-  padding: 56px 0 24px;
-}
-.avatar {
-  width: 220px; height: 220px; object-fit: cover; border-radius: 24px;
-  box-shadow: var(--shadow); border: 1px solid var(--line);
-}
-.hero h1 { font-size: clamp(34px, 5vw, 48px); font-weight: 700; letter-spacing: -0.02em; }
-.hero .role { margin: 8px 0 0; color: var(--muted); font-size: 17px; }
-.hero .role b { color: var(--text); }
-.hero .lead { font-size: 19px; margin: 16px 0 8px; max-width: 640px; }
-.hero .email { margin: 0 0 18px; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chips-label { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 4px; }
+/* ---------- shared controls ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
 .chip {
-  font-size: 14px; padding: 6px 14px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--card); color: var(--text);
-  transition: border-color .15s, color .15s, transform .15s;
+  font-size: 15px; font-weight: 600; color: var(--text); padding: 2px 0;
+  box-shadow: inset 0 -2px 0 var(--line); transition: box-shadow .15s, color .15s;
 }
-.chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+.chip:hover { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); text-decoration: none; }
+.tag-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+button.tag {
+  font: inherit; font-size: 13.5px; cursor: pointer; padding: 6px 13px; border-radius: 999px;
+  border: 0; background: var(--bg-soft); color: var(--text);
+  transition: color .15s, background .15s;
+}
+button.tag:hover { background: color-mix(in srgb, var(--text) 12%, var(--bg-soft)); }
+button.tag.active { background: var(--text); color: var(--bg); }
+.tag-bar .n { opacity: .55; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.btn {
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 12px 22px; border-radius: 999px;
+  border: 0; background: var(--text); color: var(--bg); transition: transform .15s;
+}
+.btn:hover { transform: translateY(-2px); text-decoration: none; }
+mark { background: color-mix(in srgb, #ffd54a 60%, transparent); color: inherit; border-radius: 2px; }
+.empty { color: var(--muted); padding: 24px 0; display: none; }
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: var(--text); color: var(--bg); box-shadow: var(--shadow);
+  cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; font-size: 18px;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-2px); }
+.footer {
+  max-width: var(--maxw); margin: clamp(56px, 7vw, 104px) auto 0; padding: 28px var(--gutter) 40px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer p { margin: 0; }
+.footer img { opacity: .6; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 680px) {
+  html { scroll-padding-top: 110px; }
+  .topbar-inner { height: auto; flex-wrap: wrap; padding: 10px 16px 0; gap: 8px; }
+  .brand { order: 1; }
+  .theme-toggle { order: 2; margin-left: auto; width: 34px; height: 34px; }
+  .nav { order: 3; width: 100%; margin: 0 -16px; padding: 4px 12px 8px; }
+  .footer { flex-direction: column; gap: 12px; }
+}
 
-/* ---------- lists & cards ---------- */
+/* ---------- hero: intro on the left, a wall of research stills on the right ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(32px, 5vw, 88px);
+  align-content: center; padding: clamp(36px, 5vw, 80px) 0 8px;
+}
+/* photo and intro share the left column; the wall spans both rows on the right */
+.avatar { grid-column: 1; grid-row: 1; align-self: end; width: 116px; height: 116px; object-fit: cover; border-radius: 28px; margin-bottom: 28px; }
+.hero-text { grid-column: 1; grid-row: 2; align-self: start; }
+.hero > .wall { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.hero h1 { font-size: clamp(44px, 5.4vw, 84px); font-weight: 700; letter-spacing: -0.045em; line-height: .95; }
+.hero .role { margin: 22px 0 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.hero .role b { color: var(--text); }
+.hero .lead { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.45; margin: 20px 0 14px; max-width: 30em; }
+.hero .email { margin: 0 0 26px; color: var(--muted); }
+.wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-bottom: 20px; }
+.tile {
+  position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
+  background: var(--bg-soft); color: #fff; transition: opacity .25s, transform .25s;
+  animation: tile-in .6s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 45ms);
+}
+.tile:nth-child(2n) { top: 20px; }  /* staggered columns */
+@keyframes tile-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+.tile img, .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile .cap {
+  position: absolute; inset: auto 0 0 0; padding: 28px 10px 8px; font-size: 12px; line-height: 1.3;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .78)); opacity: 0; transition: opacity .2s;
+}
+.tile .cap b { display: block; font-size: 13px; }
+.tile:hover, .tile:focus-visible { transform: scale(1.04); z-index: 2; text-decoration: none; }
+.tile:hover .cap, .tile:focus-visible .cap { opacity: 1; }
+.wall:hover .tile:not(:hover) { opacity: .5; }
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero > .wall { grid-column: 1; grid-row: 3; margin-top: 32px; }
+}
+@media (hover: none) { .tile .cap { display: none; } }
+
+/* ---------- lists & panels ---------- */
 ul.clean { list-style: none; padding: 0; margin: 0; }
-ul.clean > li { position: relative; padding: 6px 0 6px 18px; }
+ul.clean > li { position: relative; padding: 5px 0 5px 18px; }
 ul.clean > li::before {
-  content: ""; position: absolute; left: 2px; top: 17px;
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .6;
+  content: ""; position: absolute; left: 2px; top: 16px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--muted); opacity: .6;
 }
 ul.clean p, .callout p { margin: 0; }
-.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 20px; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 22px 24px; box-shadow: var(--shadow);
-}
+/* packed columns: groups of different lengths leave no holes */
+.card-grid { columns: 3 340px; column-gap: 20px; }
+.card { break-inside: avoid; margin: 0 0 20px; background: var(--bg-soft); border-radius: var(--radius); padding: 24px 26px; }
 .card h3 { font-size: 17px; margin-bottom: 10px; }
-.card h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 4px; }
+.card h4 { font-size: 14px; color: var(--muted); margin: 18px 0 4px; }
 .card ul.clean > li { font-size: 15px; }
-
-.callout {
-  margin: 32px 0 0; padding: 24px 28px; border-radius: var(--radius);
-  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+.callout { margin: 36px 0 0; padding: clamp(20px, 3vw, 36px); border-radius: 20px; background: var(--accent-soft); }
+.callout > ul {
+  list-style: none; padding: 0; margin: 0; display: grid; gap: 24px clamp(24px, 4vw, 64px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
 }
-.callout > ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
-.callout > ul > li > p { font-size: 16px; }
 .callout ul ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
 .callout ul ul li { margin: 4px 0; }
 
 /* ---------- people ---------- */
-.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
-.person { text-align: center; }
-.person img {
-  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20%;
-  box-shadow: var(--shadow); transition: transform .25s;
-}
-.person:hover img { transform: translateY(-4px); }
-.person-name { margin-top: 12px; font-size: 15px; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 24px 20px; max-width: 1280px; }
+.person img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; background: var(--bg-soft); }
+.person-name { margin-top: 10px; font-size: 15px; line-height: 1.35; }
 .person-name a { color: var(--text); }
-.person .note { display: block; font-size: 13px; color: var(--muted); }
+.person .note { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
 
-/* ---------- publications ---------- */
+/* ---------- publications: figures with captions, no boxes ---------- */
 .pub-tools {
-  position: sticky; top: 60px; z-index: 10; display: flex; gap: 12px; align-items: center;
-  padding: 12px 0; background: var(--bg); margin-bottom: 8px;
+  position: sticky; top: 60px; z-index: 10; display: flex; gap: 14px; align-items: center;
+  padding: 12px 0; background: var(--bg); margin-bottom: 4px;
 }
 #pub-search {
   flex: 1; font: inherit; font-size: 15px; color: var(--text);
-  padding: 11px 16px 11px 40px; border-radius: 12px;
-  border: 1px solid var(--line); background: var(--bg-soft) no-repeat 14px center / 16px;
+  padding: 12px 16px 12px 42px; border-radius: 12px;
+  border: 1px solid transparent; background: var(--bg-soft) no-repeat 15px center / 16px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
 }
-#pub-search:focus { outline: none; border-color: var(--accent); background-color: var(--card); }
-#pub-count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+#pub-search:focus { outline: none; border-color: var(--accent); background-color: var(--bg); }
+#pub-count { font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* columns follow the window width: 1 on phones, 2 on tablets, 3-5 on desktops */
-.pubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
-.pub {
-  display: flex; flex-direction: column; gap: 14px;
-  padding: 12px 12px 18px; border-radius: var(--radius); background: var(--card);
-  border: 1px solid var(--line); box-shadow: var(--shadow);
-  transition: transform .2s, border-color .2s;
-}
-.pub:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-.pub-body { padding: 0 6px; }
+.pubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 48px 28px; }
+.pub { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .pub[hidden] { display: none; }
+/* until "Show all": the newest 24, fading out at the bottom */
+.pubs.capped > .pub:nth-child(n+25) { display: none; }
+.pubs.capped {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 260px), transparent);
+          mask-image: linear-gradient(#000 calc(100% - 260px), transparent);
+}
+.pubs-more { display: none; justify-content: center; margin-top: -72px; position: relative; }
+.pubs.capped + .pubs-more { display: flex; }
 /* fixed 16:9 frame: lazy media can't shift the layout (keeps nav jumps accurate) */
-.pub-media { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--bg-soft); }
+.pub-media {
+  aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--bg-soft);
+  outline: 1px solid color-mix(in srgb, var(--text) 9%, transparent); outline-offset: -1px;
+}
+.pub-media:has(> img) { background: #fff; }
 .pub-media > * { width: 100%; height: 100%; border: 0; }
 .pub-media img, .pub-media video { object-fit: contain; }
+.pub.flash .pub-media { animation: flash 1.8s ease-out; }
+@keyframes flash { 0%, 40% { outline: 3px solid var(--accent); outline-offset: 3px; } }
 /* YouTube click-to-play: thumbnail until clicked, then the real player */
 .yt { position: relative; padding: 0; border: 0; cursor: pointer; overflow: hidden; background: #000; display: block; width: 100%; }
 .yt img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: opacity .2s; }
@@ -203,109 +265,58 @@ ul.clean p, .callout p { margin: 0; }
   border-radius: 14px; background: rgba(23, 23, 23, .8); transition: background .2s; }
 .yt-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
 .yt:hover .yt-play, .yt:focus-visible .yt-play { background: #f00; }
-.pub-body p { margin: 0; color: var(--muted); font-size: 15px; }
+.pub-body p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 .pub-body p > b:first-child + br { display: none; }
-.pub-body p > b:first-child { display: block; color: var(--text); font-size: 16px; line-height: 1.35; margin-bottom: 6px; }
+.pub-body p > b:first-child { display: block; color: var(--text); font-size: 17px; line-height: 1.3; letter-spacing: -0.015em; margin-bottom: 6px; }
 .pub-body p a:not(.pill) { color: var(--muted); }
 .pub-body p a:not(.pill):hover { color: var(--link); }
-.pub-body i { display: inline-block; margin-top: 6px; color: var(--accent); font-style: normal; font-weight: 600; font-size: 14px; }
+.pub-body i { display: inline-block; margin-top: 6px; color: var(--text); font-style: normal; font-weight: 600; font-size: 14px; }
 .pub-body p + p { margin-top: 8px; color: var(--award); font-size: 14px; }
 .pub-body p + p a { color: var(--award) !important; }
 .pub-body p + p b::before { content: "\2605  "; }
 a.pill {
-  display: inline-block; margin: 8px 4px 0 0; padding: 3px 11px; font-size: 13px;
-  border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: var(--card);
-  transition: border-color .15s, color .15s;
+  display: inline-block; margin: 8px 14px 0 0; font-size: 14px; font-weight: 600; color: var(--accent);
 }
-a.pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-.pub-body br + a.pill, .pub-body p > a.pill:first-of-type { margin-left: 0; }
-/* TL;DR: native <details>, collapsed by default */
-.tldr { margin-top: 10px; }
+.tldr { margin-top: 8px; }
 .tldr summary {
   display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
-  font-size: 13px; font-weight: 600; color: var(--accent); padding: 3px 11px;
-  border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  font-size: 14px; font-weight: 600; color: var(--muted);
 }
 .tldr summary::-webkit-details-marker { display: none; }
-.tldr summary::after { content: "\25B8"; transition: transform .15s; }
-.tldr[open] summary::after { transform: rotate(90deg); }
-.tldr summary:hover, .tldr summary:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.tldr summary::before { content: "\25B8"; transition: transform .15s; }
+.tldr[open] summary::before { transform: rotate(90deg); }
+.tldr summary:hover, .tldr[open] summary { color: var(--text); }
 .pub-body .tldr p {
-  margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent);
-  background: var(--bg-soft); border-radius: 0 8px 8px 0; color: var(--text); font-size: 14px; line-height: 1.5;
+  margin: 8px 0 0; padding: 10px 14px; border-radius: 10px;
+  background: var(--bg-soft); color: var(--text); font-size: 14.5px; line-height: 1.5;
 }
-mark { background: color-mix(in srgb, #ffd54a 55%, transparent); color: inherit; border-radius: 2px; }
-.empty { color: var(--muted); padding: 24px 0; display: none; }
-.tag-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-button.tag {
-  font: inherit; font-size: 13px; cursor: pointer; padding: 5px 12px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--bg-soft); color: var(--muted);
-  transition: color .15s, border-color .15s, background .15s;
-}
-button.tag:hover { color: var(--accent); border-color: var(--accent); }
-button.tag.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.tag-bar .n { opacity: .7; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .pub .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.pub .tags button.tag { font-size: 12px; padding: 2px 10px; }
+.pub .tags button.tag { font-size: 12px; padding: 2px 9px; color: var(--muted); }
+.pub .tags button.tag.active { color: var(--bg); }
 
-/* ---------- timeline ---------- */
-.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
-.timeline li { position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 10px 0 10px 24px; }
-.timeline li::before {
-  content: ""; position: absolute; left: -7px; top: 17px; width: 12px; height: 12px;
-  border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
-}
-.timeline time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+/* ---------- talks & news: dated rows ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; max-width: 62em; }
+.timeline li { display: grid; grid-template-columns: 88px 1fr; gap: 20px; padding: 10px 0; border-top: 1px solid var(--line); }
+.timeline li:first-child { border-top: 0; }
+.timeline time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 2px; }
 .timeline.collapsible:not(.open) li.more { display: none; }
 .show-more {
-  margin: 12px 0 0 24px; font: inherit; font-size: 14px; cursor: pointer;
-  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
-  background: var(--card); color: var(--text);
+  margin: 14px 0 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px; border: 0; background: var(--bg-soft); color: var(--text);
 }
-.show-more:hover { border-color: var(--accent); color: var(--accent); }
+.show-more:hover { background: color-mix(in srgb, var(--text) 12%, var(--bg-soft)); }
 .timeline a.pill { margin-top: 0; }
 
-/* ---------- footer & misc ---------- */
-.footer {
-  max-width: var(--maxw); margin: 64px auto 0; padding: 28px var(--gutter) 40px;
-  border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.footer p { margin: 0; }
-.footer img { opacity: .6; }
-.to-top {
-  position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--card); color: var(--text); box-shadow: var(--shadow);
-  cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; font-size: 18px;
-}
-.to-top.show { opacity: 1; pointer-events: auto; }
-.to-top:hover { transform: translateY(-2px); }
-
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
-
-/* ---------- responsive ---------- */
 @media (max-width: 680px) {
-  html { scroll-padding-top: 110px; }
-  .topbar-inner { height: auto; flex-wrap: wrap; padding: 10px 16px 0; gap: 8px; }
-  .brand { order: 1; }
-  .theme-toggle { order: 2; margin-left: auto; width: 34px; height: 34px; }
-  .nav { order: 3; width: 100%; margin: 0 -16px; padding: 4px 12px 8px; }
-  .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 32px; text-align: left; }
-  .avatar { width: 140px; height: 140px; border-radius: 20px; }
-  .hero .lead { font-size: 17px; }
-  .section { padding-top: 40px; }
-  .section-head h2 { font-size: 24px; }
+  .avatar { width: 96px; height: 96px; border-radius: 24px; margin-bottom: 20px; }
+  .wall { grid-template-columns: repeat(3, 1fr); gap: 6px; padding-bottom: 14px; }
+  .tile:nth-child(2n) { top: 0; }
+  .tile:nth-child(3n+2) { top: 14px; }
   .pub-tools { top: 96px; }
-  .people { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .pubs { gap: 40px 20px; }
+  .people { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
   .timeline li { grid-template-columns: 1fr; gap: 0; }
-  .card { padding: 18px; }
-  .callout { padding: 18px; }
-  .footer { flex-direction: column; gap: 12px; }
+  .card { padding: 20px; }
 }
 </style>
 </head>
@@ -340,8 +351,9 @@ button.tag.active { background: var(--accent); border-color: var(--accent); colo
 <a href="https://www.umd.edu/">University of Maryland, College Park</a></p>
     <p class="lead">My research interests lie at the intersection of computer vision, computer graphics, and machine learning.</p>
     <p class="email"><b>Email</b>: <a href="mailto:jbhuang@umd.edu">jbhuang@umd.edu</a></p>
-    <div class="chips"><span class="chips-label">More about me</span><a class="chip" href="Huang_CV.pdf">CV</a><a class="chip" href="Huang_CV_Failure.pdf">CV of Failures</a><a class="chip" href="awesome_tips.html">Awesome Tips</a><a class="chip" href="https://www.youtube.com/channel/UCkQS_dP6GJTmYnMlox-YiKQ">YouTube</a><a class="chip" href="https://twitter.com/jbhuang0604">Twitter/X</a><a class="chip" href="https://www.threads.com/@jbhuang0604">Threads</a></div>
+    <div class="chips"><a class="chip" href="Huang_CV.pdf">CV</a><a class="chip" href="Huang_CV_Failure.pdf">CV of Failures</a><a class="chip" href="awesome_tips.html">Awesome Tips</a><a class="chip" href="https://www.youtube.com/channel/UCkQS_dP6GJTmYnMlox-YiKQ">YouTube</a><a class="chip" href="https://twitter.com/jbhuang0604">Twitter/X</a><a class="chip" href="https://www.threads.com/@jbhuang0604">Threads</a></div>
   </div>
+  <div class="wall" aria-label="Selected research"><a class="tile" style="--i:1" href="#pubs"></a><a class="tile" style="--i:2" href="#pubs"></a><a class="tile" style="--i:3" href="#pubs"></a><a class="tile" style="--i:4" href="#pubs"></a><a class="tile" style="--i:5" href="#pubs"></a><a class="tile" style="--i:6" href="#pubs"></a><a class="tile" style="--i:7" href="#pubs"></a><a class="tile" style="--i:8" href="#pubs"></a><a class="tile" style="--i:9" href="#pubs"></a><a class="tile" style="--i:10" href="#pubs"></a><a class="tile" style="--i:11" href="#pubs"></a><a class="tile" style="--i:12" href="#pubs"></a></div>
 </section>
 <section id="courses" class="section"><div class="section-head"><h2>Teaching</h2></div><div class="section-body">
 <h3>Current teaching</h3>
@@ -550,7 +562,7 @@ Zihao He,
 <a class="pill" href="https://jiayi-wu-leo.github.io/robotzero/">Project page</a>
 <a class="pill" href="https://github.com/jiayi-wu-umd/RobotZero">Code</a>
 <a class="pill" href="https://huggingface.co/JiayiWuLeo/RobotZero">Model</a></p><details class="tldr"><summary>TL;DR</summary><p>We post-train a pretrained video model only on human egocentric videos, using a body-agnostic representation of actions and contact, so it predicts outcomes for many different robot hands and grippers.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="robotics-agents">Robotics & Agents</button></div></div></article>
-<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://fly-by-code.github.io/static/videos/hero-sequence-v6-1080p.mp4"></video></div><div class="pub-body"><p><b>Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback</b> <br/>
+<article data-wall class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/fly-by-code-embodied-coding-agents-for-aerial-manipulation-w.jpg" src="https://fly-by-code.github.io/static/videos/hero-sequence-v6-1080p.mp4"></video></div><div class="pub-body"><p><b>Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback</b> <br/>
 Jaewoo Lee, 
 Jeongyeon Seo, 
 Sihyun Cho, 
@@ -569,7 +581,7 @@ Dongjae Lee
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2610.12549">Paper (PDF)</a>
 <a class="pill" href="https://fly-by-code.github.io/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We let coding agents that program aerial robots write extra diagnostic programs in simulation to look from new viewpoints or probe failure causes, raising task success from 31.7% to 75%.</p></details><div class="tags"><button type="button" class="tag" data-tag="robotics-agents">Robotics & Agents</button></div></div></article>
-<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://dex-one2many.github.io/static/videos/teaser.mp4"></video></div><div class="pub-body"><p><b>Dex-One2Many: Learning Dexterous Manipulation from a Single Human Demonstration</b> <br/>
+<article data-wall class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/dex-one2many-learning-dexterous-manipulation-from-a-single-h.jpg" src="https://dex-one2many.github.io/static/videos/teaser.mp4"></video></div><div class="pub-body"><p><b>Dex-One2Many: Learning Dexterous Manipulation from a Single Human Demonstration</b> <br/>
 <a href="https://ju-suk.github.io/">Jusuk Lee</a>*, 
 <a href="https://shkim37.github.io/">Sungha Kim</a>*, 
 Yeonsoo Park*, 
@@ -599,7 +611,7 @@ Adithya Pediredla,
 <i>arXiv 2026</i>
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2609.06261">Paper (PDF)</a> (*Equal contribution, co-second authors.)</p><details class="tldr"><summary>TL;DR</summary><p>We adapt vision foundation models trained on RGB images to underwater sonar by exploiting the geometry linking the two sensors and physics-based noise simulation, enabling sonar 3D reconstruction without known poses.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="computational-photography">Computational Photography</button></div></div></article>
-<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" poster="images/projects/arXiv 2026 Masked Visual Actions.jpg" preload="none" src="images/projects/arXiv 2026 Masked Visual Actions.mp4"></video></div><div class="pub-body"><p><b>Masked Visual Actions for Unified World Modeling</b> <br/>
+<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" poster="images/projects/arXiv 2026 Masked Visual Actions.jpg" preload="none" data-poster="images/posters/masked-visual-actions-for-unified-world-modeling.jpg" src="images/projects/arXiv 2026 Masked Visual Actions.mp4"></video></div><div class="pub-body"><p><b>Masked Visual Actions for Unified World Modeling</b> <br/>
 <a href="https://hadizayer.github.io/">Hadi Alzayer</a>, 
 <a href="https://wenlonghuang.com/">Wenlong Huang</a>, 
 <a href="https://haonan16.github.io/">Haonan Chen</a>, 
@@ -617,7 +629,7 @@ Adithya Pediredla,
 <a class="pill" href="https://arxiv.org/abs/2607.19343">Paper (PDF)</a>
 <a class="pill" href="https://masked-visual-actions.github.io/">Project page</a>
 <a class="pill" href="https://github.com/HadiZayer/masked-visual-actions">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We control a video model by revealing part of a moving entity&#x27;s trajectory, so one model predicts how a scene responds to robot motion or infers robot motion from desired object motion.</p></details><div class="tags"><button type="button" class="tag" data-tag="robotics-agents">Robotics & Agents</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://dynaflip-robotics.github.io/static/videos/project_page_overview_video.mp4"></video></div><div class="pub-body"><p><b>DynaFLIP: Rethinking Robotics Perception via Tri-Modal-Dynamics Guided Representation</b> <br/>
+<article class="pub reveal" data-tags="video-motion robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/dynaflip-rethinking-robotics-perception-via-tri-modal-dynami.jpg" src="https://dynaflip-robotics.github.io/static/videos/project_page_overview_video.mp4"></video></div><div class="pub-body"><p><b>DynaFLIP: Rethinking Robotics Perception via Tri-Modal-Dynamics Guided Representation</b> <br/>
 <a href="https://ju-suk.github.io/">Jusuk Lee</a>, 
 <a href="https://sjlee.cc/">Seungjae Lee</a>,
 <a href="https://jhshin00.github.io/">Jonghun Shin</a>,
@@ -634,7 +646,7 @@ Adithya Pediredla,
 <a class="pill" href="https://dynaflip-robotics.github.io/">Project page</a>
 <a class="pill" href="https://github.com/JU-SUK/DynaFLIP">Code</a>
 <a class="pill" href="https://huggingface.co/jlee-larr/dynaflip-base">Model</a> († Equal advising.)</p><details class="tldr"><summary>TL;DR</summary><p>We pre-train an image encoder for robots to understand motion by aligning images, language, and 3D flow from human and robot videos, giving robot policies visual features that generalize better.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="robotics-agents">Robotics & Agents</button></div></div></article>
-<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://guava-harness.github.io/videos/guava_arxiv_video.mp4"></video></div><div class="pub-body"><p><b>Guava: Distilling Frontier VLMs into a Compact Agent through a Robotic Manipulation Harness</b> <br/>
+<article data-wall class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/guava-distilling-frontier-vlms-into-a-compact-agent-through-.jpg" src="https://guava-harness.github.io/videos/guava_arxiv_video.mp4"></video></div><div class="pub-body"><p><b>Guava: Distilling Frontier VLMs into a Compact Agent through a Robotic Manipulation Harness</b> <br/>
 <a href="https://hdacnw.github.io/">Haowen Liu</a>*, 
 Xirui Li*, 
 <a href="https://shaoxiongyao.github.io/">Shaoxiong Yao</a>*, 
@@ -649,7 +661,7 @@ Tianyi Zhou,
 <a class="pill" href="https://arxiv.org/abs/2606.18363">Paper (PDF)</a>
 <a class="pill" href="https://guava-harness.github.io/">Project page</a>
 <a class="pill" href="https://github.com/hdacnw/guava-release">Code</a> (*Equal contributions.)</p><details class="tldr"><summary>TL;DR</summary><p>We study what makes a good tool-use harness for robot manipulation agents, then distill frontier model abilities into a small 4B open model using under 2K simulated trajectories.</p></details><div class="tags"><button type="button" class="tag" data-tag="robotics-agents">Robotics & Agents</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://mu0-wm.github.io/teaser.mp4"></video></div><div class="pub-body"><p><b>μ₀: A Scalable 3D Interaction-Trace World Model</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/a-scalable-3d-interaction-trace-world-model.jpg" src="https://mu0-wm.github.io/teaser.mp4"></video></div><div class="pub-body"><p><b>μ₀: A Scalable 3D Interaction-Trace World Model</b> <br/>
 <a href="https://sjlee.cc/">Seungjae Lee</a>*, 
 <a href="https://yoonkyojung.com/">Yoonkyo Jung</a>*,
 <a href="https://ju-suk.github.io/">Jusuk Lee</a>,
@@ -721,7 +733,7 @@ Aniket Mahapatra
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2512.02015">Paper (PDF)</a>
 <a class="pill" href="https://edit-by-track.github.io/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We jointly edit camera and object motion in a video by conditioning a video generation model on the source video plus paired 3D point tracks describing the original and desired motion.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2025 TraceGen.mp4"></video></div><div class="pub-body"><p><b>TraceGen: World Modeling in 3D Trace-Space Enables Learning from Cross-Embodiment Videos</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering video-motion robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/tracegen-world-modeling-in-3d-trace-space-enables-learning-f.jpg" src="images/projects/arXiv 2025 TraceGen.mp4"></video></div><div class="pub-body"><p><b>TraceGen: World Modeling in 3D Trace-Space Enables Learning from Cross-Embodiment Videos</b> <br/>
 <a href="https://sjlee.cc/">Seungjae Lee</a>*, 
 <a href="https://yoonkyojung.com/">Yoonkyo Jung</a>*,
 <a href="https://www.researchgate.net/scientific-contributions/Inkook-Chun-2189489123">Inkook Chun</a>,
@@ -738,7 +750,7 @@ Aniket Mahapatra
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2511.21690">Paper (PDF)</a>
 <a class="pill" href="https://tracegen.github.io/">Project page</a> (*Equal contributions)</p><details class="tldr"><summary>TL;DR</summary><p>We train a world model that predicts future motion as compact 3D traces rather than pixels, letting robots learn new tasks from just a few videos of humans or other robots.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="robotics-agents">Robotics & Agents</button></div></div></article>
-<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2025 SIMPACT.mp4"></video></div><div class="pub-body"><p><b>SIMPACT: Simulation-Enabled Action Planning using Vision-Language Models</b> <br/>
+<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/simpact-simulation-enabled-action-planning-using-vision-lang.jpg" src="images/projects/arXiv 2025 SIMPACT.mp4"></video></div><div class="pub-body"><p><b>SIMPACT: Simulation-Enabled Action Planning using Vision-Language Models</b> <br/>
 <a href="https://www.cs.umd.edu/people/hwl">Haowen Liu</a>*,
 <a href="https://shaoxiongyao.github.io/">Shaoxiong Yao</a>*,
 <a href="https://haonan16.github.io/">Haonan Chen</a>,
@@ -751,7 +763,7 @@ Aniket Mahapatra
 <br/>
 <a class="pill" href="https://arxiv.org/pdf/2512.05955">Paper (PDF)</a>
 <a class="pill" href="https://simpact-bot.github.io/">Project page</a> (*Equal contributions)</p><details class="tldr"><summary>TL;DR</summary><p>We give vision-language models physical reasoning for robot manipulation by building a physics simulation from a single RGB-D view, letting the model try actions in simulation and refine its plan without training.</p></details><div class="tags"><button type="button" class="tag" data-tag="robotics-agents">Robotics & Agents</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2025 CoupledDiffusion.mp4"></video></div><div class="pub-body"><p><b>Coupled Diffusion Sampling for Training-Free Multi-View Image Editing</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/coupled-diffusion-sampling-for-training-free-multi-view-imag.jpg" src="images/projects/arXiv 2025 CoupledDiffusion.mp4"></video></div><div class="pub-body"><p><b>Coupled Diffusion Sampling for Training-Free Multi-View Image Editing</b> <br/>
 <a href="https://hadizayer.github.io/">Hadi Alzayer</a>, 
 <a href="https://cs.stanford.edu/~yzzhang/">Yunzhi Zhang</a>, 
 <a href="https://chen-geng.com/">Chen Geng</a>, 
@@ -762,7 +774,7 @@ Aniket Mahapatra
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2510.14981">Paper (PDF)</a>
 <a class="pill" href="https://coupled-diffusion.github.io/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We make edits consistent across multiple views of a scene, without training, by sampling from a 2D image editor and a multi-view image model together and coupling the two sampling paths.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://genwildsplat.github.io/assets/teaser.mp4"></video></div><div class="pub-body"><p><b>Generalizable Sparse-View 3D Reconstruction from Unconstrained Images</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/generalizable-sparse-view-3d-reconstruction-from-unconstrain.jpg" src="https://genwildsplat.github.io/assets/teaser.mp4"></video></div><div class="pub-body"><p><b>Generalizable Sparse-View 3D Reconstruction from Unconstrained Images</b> <br/>
 <a href="https://vinayak-vg.github.io/">Vinayak Gupta</a>, 
 <a href="https://chih-hao-lin.github.io/">Chih-Hao Lin</a>, 
 <a href="https://shenlong.web.illinois.edu/">Shenlong Wang</a>, 
@@ -809,7 +821,7 @@ Aniket Mahapatra
 <a class="pill" href="https://arxiv.org/abs/2508.04090">Paper (PDF)</a>
 <a class="pill" href="https://consistent3dsr.github.io/">Project page</a>
 <a class="pill" href="https://github.com/Consistent3DSR/3DSR">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We super-resolve 3D scenes with off-the-shelf 2D diffusion super-resolution models, using an explicit 3D Gaussian splatting representation to keep the upscaled results consistent across views without fine-tuning.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button><button type="button" class="tag" data-tag="computational-photography">Computational Photography</button></div></div></article>
-<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://ive-robot.github.io/static/videos/ive_video_submission_final.mp4"></video></div><div class="pub-body"><p><b>Imagine, Verify, Execute: Memory-guided Agentic Exploration with Vision-Language</b> <br/>
+<article class="pub reveal" data-tags="robotics-agents"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/imagine-verify-execute-memory-guided-agentic-exploration-wit.jpg" src="https://ive-robot.github.io/static/videos/ive_video_submission_final.mp4"></video></div><div class="pub-body"><p><b>Imagine, Verify, Execute: Memory-guided Agentic Exploration with Vision-Language</b> <br/>
 <a href="https://sjlee.cc/">Seungjae Lee</a>*, 
 <a href="https://danielekpo.com/">Daniel Ekpo</a>*, 
 <a href="https://hdacnw.github.io/">Haowen Liu</a>,
@@ -821,7 +833,7 @@ Aniket Mahapatra
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2505.07815">Paper (PDF)</a>
 <a class="pill" href="https://ive-robot.github.io/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We let robots explore on their own by using vision-language models to imagine new scene configurations, check whether they are physically plausible, and execute skills to reach them, guided by memory.</p></details><div class="tags"><button type="button" class="tag" data-tag="robotics-agents">Robotics & Agents</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://pad3r.github.io/static/videos/demo.mp4"></video></div><div class="pub-body"><p><b>PAD3R: Pose-Aware Dynamic 3D Reconstruction from Casual Videos</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/pad3r-pose-aware-dynamic-3d-reconstruction-from-casual-video.jpg" src="https://pad3r.github.io/static/videos/demo.mp4"></video></div><div class="pub-body"><p><b>PAD3R: Pose-Aware Dynamic 3D Reconstruction from Casual Videos</b> <br/>
 <a href="https://tinghliao.github.io/">Ting-Hsuan Liao</a>*, 
 <a href="https://hdacnw.github.io/">Haowen Liu</a>*, 
 <a href="https://twizwei.github.io/">Yiran Xu</a>, 
@@ -860,7 +872,7 @@ Aniket Mahapatra
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2412.15211">Paper (PDF)</a>
 <a class="pill" href="https://relight-to-reconstruct.github.io/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We reconstruct shiny objects from photos taken under very different lighting by first relighting all images to a shared illumination with a multiview diffusion model, then fitting a robust radiance field.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2024 Textured Gaussians.mp4"></video></div><div class="pub-body"><p><b>Textured Gaussians for Enhanced 3D Scene Appearance Modeling</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/textured-gaussians-for-enhanced-3d-scene-appearance-modeling.jpg" src="images/projects/arXiv 2024 Textured Gaussians.mp4"></video></div><div class="pub-body"><p><b>Textured Gaussians for Enhanced 3D Scene Appearance Modeling</b> <br/>
 <a href="https://bchao1.github.io/">Brian Chao</a>, 
 <a href="https://hytseng0509.github.io/">Hung-Yu Tseng</a>,
 <a href="https://scholar.google.it/citations?user=vW1gaVEAAAAJ&amp;hl=it">Lorenzo Porzi</a>, 
@@ -909,7 +921,7 @@ Aniket Mahapatra
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2404.12388">Paper (PDF)</a>
 <a class="pill" href="https://videogigagan.github.io/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We extend the GigaGAN image upsampler to video, adding techniques that fix the severe flickering of a naive extension, to produce sharp, detail-rich, temporally consistent video super-resolution up to 8x.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="computational-photography">Computational Photography</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://shape-move.github.io/static/videos/diversity/ours/0_002474.mp4"></video></div><div class="pub-body"><p><b>Shape My Moves: Text-Driven Shape-Aware Synthesis of Human Motions</b> <br/>
+<article class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/shape-my-moves-text-driven-shape-aware-synthesis-of-human-mo.jpg" src="https://shape-move.github.io/static/videos/diversity/ours/0_002474.mp4"></video></div><div class="pub-body"><p><b>Shape My Moves: Text-Driven Shape-Aware Synthesis of Human Motions</b> <br/>
 <a href="https://tinghliao.github.io/">Ting-Hsuan Liao</a>, 
 <a href="https://research.adobe.com/person/yi-zhou/">Yi Zhou</a>, 
 <a href="https://research.adobe.com/person/yu-shen/">Yu Shen</a>, 
@@ -923,7 +935,7 @@ Aniket Mahapatra
 <a class="pill" href="https://arxiv.org/abs/2504.03639">Paper (PDF)</a>
 <a class="pill" href="https://shape-move.github.io/">Project page</a>
 <a class="pill" href="https://github.com/shape-move/shape-move-public">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We generate human motions from text that reflect each person&#x27;s body shape, predicting shape parameters and motion tokens with a language model and decoding the tokens using the body shape.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://lzqsd.github.io/LIRM.github.io/index_files/inverse_8.mp4"></video></div><div class="pub-body"><p><b>Large Inverse Rendering Model for Reconstruction of Shape, Materials and Realistic Radiance Field</b> <br/>
+<article data-wall class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/large-inverse-rendering-model-for-reconstruction-of-shape-ma.jpg" src="https://lzqsd.github.io/LIRM.github.io/index_files/inverse_8.mp4"></video></div><div class="pub-body"><p><b>Large Inverse Rendering Model for Reconstruction of Shape, Materials and Realistic Radiance Field</b> <br/>
 <a href="https://sites.google.com/view/zhengqinli">Zhengqin Li</a>, 
 <a href="https://wdilin.github.io/">Dilin Wang</a>, 
 <a href="https://www.linkedin.com/in/ka-chen-ab116a31/">Ka chen</a>, 
@@ -1044,7 +1056,7 @@ Shu-Ho Fan,
 <a class="pill" href="https://arxiv.org/abs/2306.09349">Paper (PDF)</a>
 <a class="pill" href="https://urbaninverserendering.github.io/">Project page</a>
 <a class="pill" href="https://github.com/zhihao-lin/urbanir">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We recover shape, materials, and sun and sky lighting of large urban scenes from a single driving video, enabling realistic free-viewpoint relighting, night simulation, and object insertion.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="video-motion">Video & Motion</button></div></div></article>
-<article class="pub reveal" data-tags="generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/NeurIPS 2024 SDS.mp4"></video></div><div class="pub-body"><p><b>Rethinking Score Distillation as a Bridge Between Image Distributions</b> <br/>
+<article class="pub reveal" data-tags="generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/rethinking-score-distillation-as-a-bridge-between-image-dist.jpg" src="images/projects/NeurIPS 2024 SDS.mp4"></video></div><div class="pub-body"><p><b>Rethinking Score Distillation as a Bridge Between Image Distributions</b> <br/>
 <a href="https://mcallisterdavid.com/">David McAllister</a>*, 
 <a href="https://songweige.github.io/">Songwei Ge</a>*, 
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>, 
@@ -1057,7 +1069,7 @@ Shu-Ho Fan,
 <a class="pill" href="https://arxiv.org/abs/2406.09417">Paper (PDF)</a>
 <a class="pill" href="https://sds-bridge.github.io/">Project page</a> (*Equal contributions)
 <a class="pill" href="https://github.com/davidmcall/SDS-Bridge">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We explain the artifacts of score distillation by viewing it as transporting corrupted images toward natural images, and fix them by better calibrating the source distribution&#x27;s text conditioning.</p></details><div class="tags"><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://ra-nerf.github.io/static/videos/teaser.mov"></video></div><div class="pub-body"><p><b>Planar Reflection-Aware Neural Radiance Fields</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/planar-reflection-aware-neural-radiance-fields.jpg" src="https://ra-nerf.github.io/static/videos/teaser.mov"></video></div><div class="pub-body"><p><b>Planar Reflection-Aware Neural Radiance Fields</b> <br/>
 <a href="https://www.chengao.vision/">Chen Gao</a>,
 <a href="https://www.linkedin.com/in/yipeng-wang99/">Yipeng Wang</a>,
 <a href="https://changilkim.com/">Changil Kim</a>,
@@ -1120,7 +1132,7 @@ Shu-Ho Fan,
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2403.15064">Paper (PDF)</a>
 <a class="pill" href="https://razayunus.github.io/non-rigid-star">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We survey methods for reconstructing the 3D geometry, appearance, and motion of dynamic, non-rigid scenes from monocular and multi-view input, covering applications, editing, generative models, and open challenges.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/SIGGRAPH 2024 AmbientGaussians.mp4"></video></div><div class="pub-body"><p><b>Modeling Ambient Scene Dynamics for Free-view Synthesis</b> <br/>
+<article data-wall class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/modeling-ambient-scene-dynamics-for-free-view-synthesis.jpg" src="images/projects/SIGGRAPH 2024 AmbientGaussians.mp4"></video></div><div class="pub-body"><p><b>Modeling Ambient Scene Dynamics for Free-view Synthesis</b> <br/>
 <a href="https://shihmengli.github.io/">Meng-Li Shih</a>, 
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>, 
 <a href="https://changilkim.com/">Changil Kim</a>, 
@@ -1132,7 +1144,7 @@ Shu-Ho Fan,
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2406.09395">Paper (PDF)</a>
 <a class="pill" href="https://ambientgaussian.github.io/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We render ambient natural scenes in motion from new viewpoints using a single monocular capture, extending 3D Gaussian splatting with trajectory models that exploit the periodicity of ambient motion.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="video-motion">Video & Motion</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/CVPR 2024 WorldFromEyes.mp4"></video></div><div class="pub-body"><p><b>Seeing the World through Your Eyes</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/seeing-the-world-through-your-eyes.jpg" src="images/projects/CVPR 2024 WorldFromEyes.mp4"></video></div><div class="pub-body"><p><b>Seeing the World through Your Eyes</b> <br/>
 <a href="https://hadizayer.github.io/">Hadi Alzayer</a>, 
 <a href="https://kevinwzhang.com/">Kevin Zhang</a>, 
 <a href="https://brandonyfeng.github.io/">Brandon Feng</a>, 
@@ -1220,7 +1232,7 @@ Shu-Ho Fan,
 <br/>
 <a class="pill" href="https://openaccess.thecvf.com/content/CVPR2024/papers/Choi_LTM_Lightweight_Textured_Mesh_Extraction_and_Refinement_of_Large_Unbounded_CVPR_2024_paper.pdf">Paper (PDF)</a>
 <a class="pill" href="https://jh-choi.github.io/LTM/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We turn a neural field of a large, unbounded scene into a compact textured mesh that renders in real time on standard graphics hardware.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/CVPR 2024 In-N-Out.mp4"></video></div><div class="pub-body"><p><b>In-N-Out: Faithful 3D GAN Inversion with Volumetric Decomposition for Face Editing</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/in-n-out-faithful-3d-gan-inversion-with-volumetric-decomposi.jpg" src="images/projects/CVPR 2024 In-N-Out.mp4"></video></div><div class="pub-body"><p><b>In-N-Out: Faithful 3D GAN Inversion with Volumetric Decomposition for Face Editing</b> <br/>
 <a href="https://twizwei.github.io/">Yiran Xu</a>, 
 <a href="https://zhixinshu.github.io/">Zhixin Shu</a>, 
 <a href="https://research.adobe.com/person/cameron-smith/">Cameron Smith</a>,  
@@ -1232,7 +1244,7 @@ Shu-Ho Fan,
 <a class="pill" href="https://arxiv.org/abs/2302.04871">Paper (PDF)</a>
 <a class="pill" href="https://in-n-out-3d.github.io/">Project page</a>
 <a class="pill" href="https://github.com/Twizwei/in-n-out">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We edit real face photos and videos with 3D-aware GANs by modeling out-of-distribution parts, such as heavy makeup or occluders, with a separate radiance field, improving both fidelity and editability.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering generative-ai computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/IJCV 2020 DistortionCorrection.mp4"></video></div><div class="pub-body"><p><b>DisCO: Portrait Distortion Correction with Perspective-Aware 3D GANs</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering generative-ai computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/disco-portrait-distortion-correction-with-perspective-aware-.jpg" src="images/projects/IJCV 2020 DistortionCorrection.mp4"></video></div><div class="pub-body"><p><b>DisCO: Portrait Distortion Correction with Perspective-Aware 3D GANs</b> <br/>
 <a href="https://lightchaserx.github.io/">Zhixiang Wang</a>, 
 <a href="https://www.cmlab.csie.ntu.edu.tw/~yulunliu/">Yu-Lun Liu</a>, 
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>, 
@@ -1292,7 +1304,7 @@ Shu-Ho Fan,
 <a class="pill" href="https://arxiv.org/abs/2211.13226">Paper (PDF)</a>
 <a class="pill" href="https://climatenerf.github.io/">Project page</a>
 <a class="pill" href="https://github.com/y-u-a-n-l-i/Climate_NeRF">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We render realistic smog, snow, and floods in captured 3D scenes by fusing physical weather simulations with neural radiance fields, helping people visualize what climate change outcomes could look like.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://mesh-aware-rf.github.io/static/videos/overview.mp4"></video></div><div class="pub-body"><p><b>Dynamic Mesh-Aware Radiance Fields</b> <br/>
+<article data-wall class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/dynamic-mesh-aware-radiance-fields.jpg" src="https://mesh-aware-rf.github.io/static/videos/overview.mp4"></video></div><div class="pub-body"><p><b>Dynamic Mesh-Aware Radiance Fields</b> <br/>
 <a href="https://ylqiao.net/">Yi-Ling Qiao</a>, 
 <a href="https://www.alexandergao.com/">Alexander Gao</a>, 
 <a href="https://twizwei.github.io/">Yiran Xu</a>, 
@@ -1352,7 +1364,7 @@ Burhanuddin Bharmal,
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2305.10474">Paper (PDF)</a>
 <a class="pill" href="https://research.nvidia.com/labs/dir/pyoco/">Project page</a> <br/></p><details class="tldr"><summary>TL;DR</summary><p>We fine-tune a pretrained image diffusion model for video generation using a carefully designed video noise prior, achieving strong text-to-video results with a smaller model and less computation.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/CVPR 2023 OmnimatteRF.mp4"></video></div><div class="pub-body"><p><b>Robust Omnimatte with 3D Background Modeling</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/robust-omnimatte-with-3d-background-modeling.jpg" src="images/projects/CVPR 2023 OmnimatteRF.mp4"></video></div><div class="pub-body"><p><b>Robust Omnimatte with 3D Background Modeling</b> <br/>
 <a href="https://www.cs.umd.edu/people/geng">Geng Lin</a>, 
 <a href="http://chengao.vision/">Chen Gao</a>, 
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
@@ -1379,7 +1391,7 @@ Burhanuddin Bharmal,
 <br/>
 <a class="pill" href="https://arxiv.org/abs/2304.13445">Paper (PDF)</a>
 <a class="pill" href="https://neural-pbir.github.io/">Project page</a></a></p><details class="tldr"><summary>TL;DR</summary><p>We reconstruct an object&#x27;s shape, materials, and surrounding lighting from photos by using neural reconstruction for initialization and physics-based inverse rendering for refinement, improving both quality and speed.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://text-video-edit.github.io/videos/teaser/car-turn.mp4"></video></div><div class="pub-body"><p><b>Shape-aware Text-driven Layered Video Editing</b> <br/>
+<article class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/shape-aware-text-driven-layered-video-editing.jpg" src="https://text-video-edit.github.io/videos/teaser/car-turn.mp4"></video></div><div class="pub-body"><p><b>Shape-aware Text-driven Layered Video Editing</b> <br/>
 <a href="https://yaochih.github.io/">Yao-Chih Lee</a>, 
 <a href="">Ji-Ze Genevieve Jang</a>, 
 <a href="https://jamie725.github.io/website/index.html">Yi-Ting Chen</a>, 
@@ -1390,7 +1402,7 @@ Burhanuddin Bharmal,
 <a class="pill" href="https://arxiv.org/abs/2301.13173">Paper (PDF)</a>
 <a class="pill" href="https://text-video-edit.github.io/">Project page</a>
 <a class="pill" href="https://github.com/text-video-edit/shape-aware-text-driven-layered-video-editing-release">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We edit both object appearance and shape in videos from text by propagating keyframe deformations to all frames and using a pretrained text-to-image diffusion model to refine and complete regions.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://robust-dynrf.github.io/static/videos/outputvideo.mp4"></video></div><div class="pub-body"><p><b>Robust Dynamic Radiance Fields</b> <br/>
+<article data-wall class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/robust-dynamic-radiance-fields.jpg" src="https://robust-dynrf.github.io/static/videos/outputvideo.mp4"></video></div><div class="pub-body"><p><b>Robust Dynamic Radiance Fields</b> <br/>
 <a href="https://www.cmlab.csie.ntu.edu.tw/~yulunliu/">Yu-Lun Liu</a>, 
 <a href="http://chengao.vision/">Chen Gao</a>, 
 <a href="https://ameuleman.github.io/">Andreas Meuleman</a>, 
@@ -1479,7 +1491,7 @@ Ashrarul H Sifat, Xuanliang Deng, Burhanuddin Bharmal, Sen Wang, Shaoyu Huang, J
 <a class="pill" href="https://yuliang.vision/video-data-aug/">Project page</a>
 <a class="pill" href="https://github.com/vt-vl-lab/video-data-aug">Code</a>
 <a class="pill" href="https://filebox.ece.vt.edu/~ylzou/video_data_aug/supp2.pdf">Supp</a></p><details class="tldr"><summary>TL;DR</summary><p>We study video data augmentations capturing photometric, geometric, temporal, and actor/scene invariances, showing they improve action recognition when labeled data is scarce and also in fully supervised settings.</p></details><div class="tags"><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://video-edit-gan.github.io/static/results/teaser/taylor_swift_eyeglasses_ours.mp4"></video></div><div class="pub-body"><p><b>Temporally Consistent Semantic Video Editing</b> <br/>
+<article data-wall class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/temporally-consistent-semantic-video-editing.jpg" src="https://video-edit-gan.github.io/static/results/teaser/taylor_swift_eyeglasses_ours.mp4"></video></div><div class="pub-body"><p><b>Temporally Consistent Semantic Video Editing</b> <br/>
 <a href="https://twizwei.github.io/">Yiran Xu</a>,
 <a href="https://badouralbahar.github.io/">Badour AlBahar</a>, 
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a> <br/>
@@ -1498,7 +1510,7 @@ Ashrarul H Sifat, Xuanliang Deng, Burhanuddin Bharmal, Sen Wang, Shaoyu Huang, J
 <a class="pill" href="https://arxiv.org/abs/2203.16530">Paper (PDF)</a>
 <a class="pill" href="https://yuliang.vision/InstCal/">Project page</a>
 <a class="pill" href="https://github.com/Yuliang-Zou/InstCal-Pano">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We adapt a segmentation model to each new test image from an unseen domain by learning how to calibrate its BatchNorm statistics, training this rule with augmentations that simulate domain shifts.</p></details><div class="tags"><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://songweige.github.io/projects/tats/results/taichi/taichi_short_diversity_shown.mp4"></video></div><div class="pub-body"><p><b>Long Video Generation with Time-Agnostic VQGAN and Time-Sensitive Transformer</b> <br/>
+<article data-wall class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/long-video-generation-with-time-agnostic-vqgan-and-time-sens.jpg" src="https://songweige.github.io/projects/tats/results/taichi/taichi_short_diversity_shown.mp4"></video></div><div class="pub-body"><p><b>Long Video Generation with Time-Agnostic VQGAN and Time-Sensitive Transformer</b> <br/>
 <a href="https://songweige.github.io/">Songwei Ge</a>,
 <a href="https://www.linkedin.com/in/thomas-hayes-529008155/">Thomas Hayes</a>,
 <a href="https://leehomyc.github.io/">Harry Yang</a>, 
@@ -1522,7 +1534,7 @@ Ashrarul H Sifat, Xuanliang Deng, Burhanuddin Bharmal, Sen Wang, Shaoyu Huang, J
 <i>Proceedings of IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022</i> <br/>
 <a class="pill" href="https://openaccess.thecvf.com/content/CVPR2022/papers/Rong_Boosting_View_Synthesis_With_Residual_Transfer_CVPR_2022_paper.pdf">Paper (PDF)</a>
 <a class="pill" href="https://boosting-view-synth.github.io/">Project page</a></p><details class="tldr"><summary>TL;DR</summary><p>We boost the rendering quality of neural view synthesis methods by transferring color residuals from training views to novel views, matching fully trained quality with about one tenth the training.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="https://neural-light-fields.github.io/videos/llff_horns_ours.mp4"></video></div><div class="pub-body"><p><b>Learning Neural Light Fields with Ray-Space Embedding Networks</b> <br/>
+<article data-wall class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/learning-neural-light-fields-with-ray-space-embedding-networ.jpg" src="https://neural-light-fields.github.io/videos/llff_horns_ours.mp4"></video></div><div class="pub-body"><p><b>Learning Neural Light Fields with Ray-Space Embedding Networks</b> <br/>
 <a href="https://www.battal.me/">Benjamin Attal</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
 <a href="https://zollhoefer.com/">Michael Zollhöfer</a>,
@@ -1543,7 +1555,7 @@ Ashrarul H Sifat, Xuanliang Deng, Burhanuddin Bharmal, Sen Wang, Shaoyu Huang, J
 <a class="pill" href="https://arxiv.org/abs/2204.00974">Paper (PDF)</a>
 <a class="pill" href="https://github.com/lightChaserX/neural-global-shutter">Project page</a>
 <a class="pill" href="https://drive.google.com/file/d/1gkZpdtDPMGyQF6t-GVq6YgjQ3QfknVRv/view?usp=sharing">Dataset</a></p><details class="tldr"><summary>TL;DR</summary><p>We restore distortion-free video from rolling-shutter cameras with a global reset feature, turning rectification into a deblur-like problem and building an optical system to capture paired training videos.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="computational-photography">Computational Photography</button></div></div></article>
-<article class="pub reveal" data-tags="generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2020 SAVI2I.mp4"></video></div><div class="pub-body"><p><b>Continuous and Diverse Image-to-Image Translation via Signed Attribute Vectors</b> <br/>
+<article class="pub reveal" data-tags="generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/continuous-and-diverse-image-to-image-translation-via-signed.jpg" src="images/projects/arXiv 2020 SAVI2I.mp4"></video></div><div class="pub-body"><p><b>Continuous and Diverse Image-to-Image Translation via Signed Attribute Vectors</b> <br/>
 <a href="https://sites.google.com/view/qi-mao/">Qi Mao</a>,
 <a href="http://vllab.ucmerced.edu/hylee/">Hsin-Ying Lee</a>,
 <a href="https://sites.google.com/site/hytseng0509/">Hung-Yu Tseng</a>,
@@ -1592,7 +1604,7 @@ Using meta-learning to enable faster layered decomposition with test-time optimi
 <a href="https://www.linkedin.com/in/demandolx/">Denis Demandolx</a> <br/>
 <i>Proceedings of British Machine Vision Conference (BMVC), 2021</i> <br/>
 <a class="pill" href="https://arxiv.org/abs/2210.05828">Paper (PDF)</a></p><details class="tldr"><summary>TL;DR</summary><p>We composite imperfect, incomplete, or coarsely segmented objects into target images by first completing their full shape and content, then blending them seamlessly with a neural composition model.</p></details><div class="tags"><button type="button" class="tag" data-tag="generative-ai">Generative AI</button><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2021 FreeViewVideo.mp4"></video></div><div class="pub-body"><p><b>Dynamic View Synthesis from Dynamic Monocular Video</b> <br/>
+<article data-wall class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/dynamic-view-synthesis-from-dynamic-monocular-video.jpg" src="images/projects/arXiv 2021 FreeViewVideo.mp4"></video></div><div class="pub-body"><p><b>Dynamic View Synthesis from Dynamic Monocular Video</b> <br/>
 <a href="http://chengao.vision/">Chen Gao</a>,
 <a href="https://www.linkedin.com/in/ayush29feb/">Ayush Saraf</a>,
 <a href="http://johanneskopf.de/">Johannes Kopf</a>,
@@ -1603,7 +1615,7 @@ Using meta-learning to enable faster layered decomposition with test-time optimi
 <i>Proceedings of International Conference on Computer Vision (ICCV), 2021</i> <br/>
 <br/><br/>
 Regularizing scene flow and depth to disambiguate learning space-time neural radiance field.</p><details class="tldr"><summary>TL;DR</summary><p>We render novel views at any viewpoint and time from a single video of a dynamic scene by jointly training static and dynamic NeRFs, using regularization losses to resolve ambiguity.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="video-motion">Video & Motion</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2021 NeRViS.mp4"></video></div><div class="pub-body"><p><b>Hybrid Neural Fusion for Full-frame Video Stabilization</b> <br/>
+<article data-wall class="pub reveal" data-tags="video-motion computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/hybrid-neural-fusion-for-full-frame-video-stabilization.jpg" src="images/projects/arXiv 2021 NeRViS.mp4"></video></div><div class="pub-body"><p><b>Hybrid Neural Fusion for Full-frame Video Stabilization</b> <br/>
 <a href="http://www.cmlab.csie.ntu.edu.tw/~yulunliu/">Yu-Lun Liu</a>,
 <a href="https://www.wslai.net/">Wei-Sheng Lai</a>,
 <a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a>,
@@ -1628,7 +1640,7 @@ Warping and fusing multiple frames stabilize shaky videos without cropping.</p><
 <br/>
 <i>Frontiers in Neurology 2021</i> <br/>
 <a class="pill" href="https://www.frontiersin.org/articles/10.3389/fneur.2021.720650/full">Paper (PDF)</a> <br/></p><details class="tldr"><summary>TL;DR</summary><p>We automatically segment and score stroke survivors&#x27; upper-limb rehabilitation movements from low-cost home video with a hierarchical model that fuses expert therapist knowledge with data-driven learning.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="health-accessibility">Health & Accessibility</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2020 RobustCVD.mp4"></video></div><div class="pub-body"><p><b>Robust Consistent Video Depth Estimation</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/robust-consistent-video-depth-estimation.jpg" src="images/projects/arXiv 2020 RobustCVD.mp4"></video></div><div class="pub-body"><p><b>Robust Consistent Video Depth Estimation</b> <br/>
 <a href="http://johanneskopf.de/">Johannes Kopf</a>,
 <a href="https://xrong.org/">Xuejian Rong</a> and
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a> <br/>
@@ -1639,7 +1651,7 @@ Warping and fusing multiple frames stabilize shaky videos without cropping.</p><
 <a class="pill" href="https://colab.research.google.com/drive/1YOLXsb4JUOD1wt5TXB2ln78koocm-bu8?usp=sharing">Colab</a>  <br/>
 <br/><br/>
 Estimating geometrically consistent depth and camera poses from casually captured videos.</p><details class="tldr"><summary>TL;DR</summary><p>We estimate consistent dense depth and camera poses from shaky handheld phone videos by combining a single-image depth network with geometric optimization using deformation splines and geometry-aware depth filtering.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="video-motion">Video & Motion</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2020 VideoNeRF.mp4"></video></div><div class="pub-body"><p><b>Space-time Neural Irradiance Fields for Free-Viewpoint Video</b> <br/>
+<article data-wall class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/space-time-neural-irradiance-fields-for-free-viewpoint-video.jpg" src="images/projects/arXiv 2020 VideoNeRF.mp4"></video></div><div class="pub-body"><p><b>Space-time Neural Irradiance Fields for Free-Viewpoint Video</b> <br/>
 <a href="http://www.cs.cornell.edu/~wenqixian/">Wenqi Xian</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
 <a href="https://johanneskopf.de/">Johannes Kopf</a>,
@@ -1673,7 +1685,7 @@ Learning spatiotemporal NeRF for dynamic scenes from a single video is ambiguous
 <a class="pill" href="https://github.com/timy90022/DropLoss">Project page</a>
 <a class="pill" href="https://github.com/timy90022/DropLoss">Code</a>  <br/>
 <br/></p><details class="tldr"><summary>TL;DR</summary><p>We improve instance segmentation of rare object categories by showing that correct background predictions suppress them, and introduce an adaptive loss that compensates for this imbalance.</p></details><div class="tags"><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/ECCV 2020 VideoCompletion.mp4"></video></div><div class="pub-body"><p><b>Flow-edge Guided Video Completion</b> <br/>
+<article data-wall class="pub reveal" data-tags="video-motion generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/flow-edge-guided-video-completion.jpg" src="images/projects/ECCV 2020 VideoCompletion.mp4"></video></div><div class="pub-body"><p><b>Flow-edge Guided Video Completion</b> <br/>
 <a href="http://chengao.vision/">Chen Gao</a>,
 <a href="https://www.linkedin.com/in/ayush29feb">Ayush Saraf</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
@@ -1686,7 +1698,7 @@ Learning spatiotemporal NeRF for dynamic scenes from a single video is ambiguous
 <a class="pill" href="https://www.youtube.com/watch?v=86QU7_SF16Q">Two minute video</a> <br/>
 News coverage: <a class="pill" href="https://www.newscientist.com/article/2254351-ai-tool-improves-video-footage-by-editing-out-unwanted-objects/">New Scientists</a>
 <a class="pill" href="https://syncedreview.com/2020/09/08/virginia-tech-facebook-video-completion-algorithm-achieves-sota-results/">Syned Review</a></p><details class="tldr"><summary>TL;DR</summary><p>We fill missing regions in videos by first completing motion edges to guide sharp flow completion, then propagating content through non-local flow connections to temporally distant frames.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/ECCV 2020 SemanticViewSynthesis.mp4"></video></div><div class="pub-body"><p><b>
+<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/semantic-view-synthesis.jpg" src="images/projects/ECCV 2020 SemanticViewSynthesis.mp4"></video></div><div class="pub-body"><p><b>
 Semantic View Synthesis
 </b> <br/>
 <a href="https://hhsinping.github.io/">Hsin-Ping Huang</a>,
@@ -1699,7 +1711,7 @@ Semantic View Synthesis
 <a class="pill" href="https://hhsinping.github.io/svs/index.html">Project page</a>
 <a class="pill" href="https://github.com/hhsinping/svs">Code</a>
 <a class="pill" href="https://colab.research.google.com/drive/1iT5PfK7zl1quAOwC227GfBjieFMVHjI5">Colab notebook</a></p><details class="tldr"><summary>TL;DR</summary><p>We turn a semantic label map into an explorable 3D scene by first synthesizing visible color and depth, then using them to constrain a multiplane image representation for novel views.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button></div></div></article>
-<article class="pub reveal" data-tags="recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/ECCV 2020 HOI.mp4"></video></div><div class="pub-body"><p><b>DRG: Dual Relation Graph for Human-Object Interaction Detection</b> <br/>
+<article data-wall class="pub reveal" data-tags="recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/drg-dual-relation-graph-for-human-object-interaction-detecti.jpg" src="images/projects/ECCV 2020 HOI.mp4"></video></div><div class="pub-body"><p><b>DRG: Dual Relation Graph for Human-Object Interaction Detection</b> <br/>
 <a href="http://chengao.vision/">Chen Gao</a>,
 <a href="https://www.linkedin.com/in/jiaruixu-vt">Jiarui Xu</a>,
 <a href="https://yuliang.vision/">Yuliang Zou</a>,
@@ -1709,7 +1721,7 @@ Semantic View Synthesis
 <a class="pill" href="http://chengao.vision/DRG/">Project page</a>
 <a class="pill" href="https://github.com/vt-vl-lab/DRG">Code</a>
 <a class="pill" href="">Colab notebook</a></p><details class="tldr"><summary>TL;DR</summary><p>We detect human-object interactions in images by describing each human-object pair with an abstract spatial-semantic representation and aggregating scene context through human-centric and object-centric relation graphs.</p></details><div class="tags"><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="computational-photography recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/ECCV 2020 NAS-DIP.mp4"></video></div><div class="pub-body"><p><b>
+<article class="pub reveal" data-tags="computational-photography recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/nas-dip-learning-deep-image-prior-with-neural-architecture-s.jpg" src="images/projects/ECCV 2020 NAS-DIP.mp4"></video></div><div class="pub-body"><p><b>
 NAS-DIP: Learning Deep Image Prior with Neural Architecture Search
 </b> <br/>
 <a href="https://yunchunchen.github.io/">Yun-Chun Chen</a>*,
@@ -1744,7 +1756,7 @@ NAS-DIP: Learning Deep Image Prior with Neural Architecture Search
 <a class="pill" href="">Project page</a>
 <a class="pill" href="">Code</a>
 <a class="pill" href="">Colab notebook</a></p><details class="tldr"><summary>TL;DR</summary><p>We adapt action recognition models to new video domains by attending to the most informative clips and predicting shuffled clip order, reducing reliance on scene background.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/ECCV 2020 VO.mp4"></video></div><div class="pub-body"><p><b>Learning Monocular Visual Odometry via Self-Supervised Long-Term Modeling</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/learning-monocular-visual-odometry-via-self-supervised-long-.jpg" src="images/projects/ECCV 2020 VO.mp4"></video></div><div class="pub-body"><p><b>Learning Monocular Visual Odometry via Self-Supervised Long-Term Modeling</b> <br/>
 <a href="https://yuliang.vision/">Yuliang Zou</a>,
 <a href="https://sites.google.com/site/peterji1990">Pan Ji</a>,
 <a href="https://cs.adelaide.edu.au/~huy/home.php">Quoc-Huy Tran</a>,
@@ -1756,7 +1768,7 @@ NAS-DIP: Learning Deep Image Prior with Neural Architecture Search
 <a class="pill" href="https://yuliang.vision/LTMVO/">Project page</a>
 <a class="pill" href="">Code</a>
 <a class="pill" href="">Colab notebook</a> <br/></p><details class="tldr"><summary>TL;DR</summary><p>We learn monocular visual odometry with self-supervision by modeling long-term dependencies with a convolutional LSTM pose network and losses spanning temporally distant frames to reduce error accumulation.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/SIGGRAPH 2020 ConsistentVideoDepth.mp4"></video></div><div class="pub-body"><p><b>Consistent Video Depth Estimation</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/consistent-video-depth-estimation.jpg" src="images/projects/SIGGRAPH 2020 ConsistentVideoDepth.mp4"></video></div><div class="pub-body"><p><b>Consistent Video Depth Estimation</b> <br/>
 <a href="https://roxanneluo.github.io/">Xuan Luo</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
 <a href="http://szeliski.org/RichardSzeliski.htm">Richard Szeliski</a>,
@@ -1769,7 +1781,7 @@ NAS-DIP: Learning Deep Image Prior with Neural Architecture Search
 <a class="pill" href="https://github.com/facebookresearch/consistent_depth">Code</a>
 <a class="pill" href="https://colab.research.google.com/drive/1i5_uVHWOJlh2adRFT5BuDhoRftq9Oosx">Colab notebook</a>
 <a class="pill" href="https://www.youtube.com/watch?v=QSVrKK_uHoU">Two minute video</a> <br/></p><details class="tldr"><summary>TL;DR</summary><p>We estimate dense, geometrically consistent depth for every pixel of a monocular video by fine-tuning a single-image depth network at test time to satisfy structure-from-motion constraints.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="video-motion">Video & Motion</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/CVPR 2020 3DPhoto.mp4"></video></div><div class="pub-body"><p><b>3D Photography using Context-aware Layered Depth Inpainting</b> <br/>
+<article data-wall class="pub reveal" data-tags="3d-rendering generative-ai"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/3d-photography-using-context-aware-layered-depth-inpainting.jpg" src="images/projects/CVPR 2020 3DPhoto.mp4"></video></div><div class="pub-body"><p><b>3D Photography using Context-aware Layered Depth Inpainting</b> <br/>
 <a href="http://shihmengli.github.io/">Meng-Li Shih</a>,
 <a href="https://lemonatsu.github.io/home">Shih-Yang Su</a>,
 <a href="https://johanneskopf.de/">Johannes Kopf</a>,
@@ -1782,7 +1794,7 @@ NAS-DIP: Learning Deep Image Prior with Neural Architecture Search
 <a class="pill" href="https://www.youtube.com/watch?v=MrIbQ0pIFOg">Two minute video</a> <br/>
 News coverage: <a class="pill" href="https://syncedreview.com/2020/04/13/ai-transforms-rgb-d-images-into-an-impressive-3d-format/">Synced</a> <a class="pill" href="https://gigazine.net/news/20200417-3d-photography-layered-depth-inpainting/">Gigazine</a>
 <a class="pill" href="https://www.digitalinformationworld.com/2020/05/facebook-ai-experts-claims-they-have-developed-a-better-way-to-create-3d-images.html">Digital Information World</a></p><details class="tldr"><summary>TL;DR</summary><p>We turn a single RGB-D image into a 3D photo viewable with motion parallax by iteratively inpainting color and depth into occluded regions of a layered depth image.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="generative-ai">Generative AI</button></div></div></article>
-<article class="pub reveal" data-tags="computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/CVPR 2020 Obstruction.mp4"></video></div><div class="pub-body"><p><b>Learning to See Through Obstructions</b> <br/>
+<article data-wall class="pub reveal" data-tags="computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/learning-to-see-through-obstructions.jpg" src="images/projects/CVPR 2020 Obstruction.mp4"></video></div><div class="pub-body"><p><b>Learning to See Through Obstructions</b> <br/>
 <a href="http://www.cmlab.csie.ntu.edu.tw/~yulunliu/">Yu-Lun Liu</a>,
 <a href="https://www.wslai.net/">Wei-Sheng Lai</a>,
 <a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a>,
@@ -1795,7 +1807,7 @@ News coverage: <a class="pill" href="https://syncedreview.com/2020/04/13/ai-tran
 <a class="pill" href="https://colab.research.google.com/drive/1iOKknc0dePekUH2TEh28EhcRPCS1mgwz">Colab notebook</a>
 <a class="pill" href="https://www.youtube.com/watch?v=ICr6xi9wA94">Two minute video</a> <br/>
 News coverage: <a class="pill" href="https://www.newscientist.com/article/2253195-ai-removes-unwanted-objects-from-photos-to-give-a-clearer-view/">New Scientists</a></p><details class="tldr"><summary>TL;DR</summary><p>We remove window reflections, fences, and raindrops from a short sequence captured by a moving camera by exploiting motion differences between background and obstruction to recover both layers.</p></details><div class="tags"><button type="button" class="tag" data-tag="computational-photography">Computational Photography</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/CVPR 2020 HDR.mp4"></video></div><div class="pub-body"><p><b>Single-Image HDR Reconstruction by Learning to Reverse the Camera Pipeline</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/single-image-hdr-reconstruction-by-learning-to-reverse-the-c.jpg" src="images/projects/CVPR 2020 HDR.mp4"></video></div><div class="pub-body"><p><b>Single-Image HDR Reconstruction by Learning to Reverse the Camera Pipeline</b> <br/>
 <a href="http://www.cmlab.csie.ntu.edu.tw/~yulunliu/">Yu-Lun Liu</a>*,
 <a href="https://www.wslai.net/">Wei-Sheng Lai</a>*,
 <a href="">Yu-Sheng Chen</a>,
@@ -1808,7 +1820,7 @@ News coverage: <a class="pill" href="https://www.newscientist.com/article/225319
 <a class="pill" href="https://alex04072000.github.io/SingleHDR/">Project page</a>
 <a class="pill" href="https://github.com/alex04072000/SingleHDR">Code</a>
 <a class="pill" href="https://colab.research.google.com/drive/1WzNaGSaucF2AMDSdUCBMEOauBg4IowMa">Colab notebook</a></p><details class="tldr"><summary>TL;DR</summary><p>We recover a high dynamic range image from a single photo by learning three networks that reverse the camera pipeline&#x27;s clipping, nonlinear response, and quantization, then fine-tuning them jointly.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="computational-photography">Computational Photography</button></div></div></article>
-<article class="pub reveal" data-tags="computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/CVPR 2020 Colorization.mp4"></video></div><div class="pub-body"><p><b>Instance-aware Image Colorization</b> <br/>
+<article class="pub reveal" data-tags="computational-photography"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/instance-aware-image-colorization.jpg" src="images/projects/CVPR 2020 Colorization.mp4"></video></div><div class="pub-body"><p><b>Instance-aware Image Colorization</b> <br/>
 <a href="">Jheng-Wei Su</a>,
 <a href="http://cgv.cs.nthu.edu.tw/hkchu/">Hung-Kuo Chu</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a> <br/>
@@ -1827,7 +1839,7 @@ News coverage: <a class="pill" href="https://www.newscientist.com/article/225319
 <a class="pill" href="https://openreview.net/forum?id=SJl5Np4tPr">Paper (PDF)</a>
 <a class="pill" href="http://vllab.ucmerced.edu/ym41608/projects/CrossDomainFewShot">Project page</a>
 <a class="pill" href="https://github.com/hytseng0509/CrossDomainFewShot">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We help few-shot classifiers generalize to unseen domains by inserting feature-wise transformation layers that simulate diverse feature distributions during training, with hyperparameters found via learning-to-learn.</p></details><div class="tags"><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/WACV 2020 Drone.mp4"></video></div><div class="pub-body"><p><b>Unsupervised and Semi-Supervised Domain Adaptation for Action Recognition from Drones</b> <br/>
+<article data-wall class="pub reveal" data-tags="recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/unsupervised-and-semi-supervised-domain-adaptation-for-actio.jpg" src="images/projects/WACV 2020 Drone.mp4"></video></div><div class="pub-body"><p><b>Unsupervised and Semi-Supervised Domain Adaptation for Action Recognition from Drones</b> <br/>
 <a href="https://sites.google.com/site/jchoivision/">Jinwoo Choi</a>,
 <a href="http://www.grvsharma.com/research.html">Gaurav Sharma</a>,
 <a href="https://cseweb.ucsd.edu/~mkchandraker/">Manmohan Chandraker</a>,
@@ -1883,7 +1895,7 @@ News coverage: <a class="pill" href="https://www.newscientist.com/article/225319
 <a class="pill" href="https://arxiv.org/abs/1710.02139">Paper (PDF)</a>
 <a class="pill" href="https://sites.google.com/site/shunzhang876/facetracking">Project page</a>
 <a class="pill" href="https://sites.google.com/site/shunzhang876/facetracking">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We track faces across shots in TV shows and music videos by adapting a pretrained face network to each video using automatically mined training pairs, then clustering short tracks into trajectories.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/arXiv 2020 PortraitNeRF.mp4"></video></div><div class="pub-body"><p><b>Portrait Neural Radiance Fields from a Single Image</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/portrait-neural-radiance-fields-from-a-single-image.jpg" src="images/projects/arXiv 2020 PortraitNeRF.mp4"></video></div><div class="pub-body"><p><b>Portrait Neural Radiance Fields from a Single Image</b> <br/>
 <a href="http://chengao.vision/">Chen Gao</a>,
 <a href="https://people.csail.mit.edu/yichangshih/">Yichang Shih</a>,
 <a href="https://www.wslai.net/">Wei-Sheng Lai</a>,
@@ -1935,7 +1947,7 @@ Using meta-learning and 3D morphable models enables estimating portrait NeRF fro
 <a class="pill" href="https://yunchunchen.github.io/CrDoCo/">Project page</a>
 <a class="pill" href="https://github.com/YunChunChen/CrDoCo-pytorch">Code</a>
 <a class="pill" href="supp/CVPR_2019_CrDoCo_Poster.pdf">Poster</a></p><details class="tldr"><summary>TL;DR</summary><p>We adapt dense prediction models such as semantic segmentation from synthetic to real images by requiring consistent predictions on an image and its style-translated version across domains.</p></details><div class="tags"><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/CVPR 2019 Amodal.mp4"></video></div><div class="pub-body"><p><b>SAIL-VOS: Semantic Amodal Instance Level Video Object Segmentation - A Synthetic Dataset and Baselines</b> <br/>
+<article data-wall class="pub reveal" data-tags="video-motion recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/sail-vos-semantic-amodal-instance-level-video-object-segment.jpg" src="images/projects/CVPR 2019 Amodal.mp4"></video></div><div class="pub-body"><p><b>SAIL-VOS: Semantic Amodal Instance Level Video Object Segmentation - A Synthetic Dataset and Baselines</b> <br/>
 <a href="https://sites.google.com/view/yuantinghu">Yuan-Ting Hu</a>,
 <a href="">Hong-Shuo Chen</a>,
 <a href="">Kexin Hui</a>,
@@ -2010,7 +2022,7 @@ News coverage:
 <a class="pill" href="https://arxiv.org/abs/1710.04200">Paper (PDF)</a>
 <a class="pill" href="http://vllab1.ucmerced.edu/~yli62/DJF_residual/">Project page</a>
 <a class="pill" href="https://github.com/Yijunmaverick/DeepJointFilter">Code</a></p><details class="tldr"><summary>TL;DR</summary><p>We learn joint image filters with a convolutional network that transfers structure from a guidance image to a target image only where the structures are consistent between the two.</p></details><div class="tags"><button type="button" class="tag" data-tag="computational-photography">Computational Photography</button></div></div></article>
-<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/SigAsia 2018 WireArt.mp4"></video></div><div class="pub-body"><p><b>Multi-view Wire Art</b> <br/>
+<article class="pub reveal" data-tags="3d-rendering"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/multi-view-wire-art.jpg" src="images/projects/SigAsia 2018 WireArt.mp4"></video></div><div class="pub-body"><p><b>Multi-view Wire Art</b> <br/>
 <a href="">Kai-Wen Hsiao</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
 <a href="http://cgv.cs.nthu.edu.tw/hkchu/">Hung-Kuo Chu</a> <br/>
@@ -2039,7 +2051,7 @@ News coverage:
 <a class="pill" href="http://yuliang.vision/DF-Net/">Project page</a>
 <a class="pill" href="https://github.com/vt-vl-lab/DF-Net">Code</a>
 <a class="pill" href="supp/ECCV_2018_DFNet_Poster.pdf">Poster</a></p><details class="tldr"><summary>TL;DR</summary><p>We jointly train single-view depth and optical flow networks from unlabeled videos by requiring the flow implied by predicted depth and camera motion to agree with the estimated flow.</p></details><div class="tags"><button type="button" class="tag" data-tag="3d-rendering">3D & Rendering</button><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/ECCV 2018 TemporalConsistency.mp4"></video></div><div class="pub-body"><p><b>Learning Blind Video Temporal Consistency</b> <br/>
+<article data-wall class="pub reveal" data-tags="video-motion"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/learning-blind-video-temporal-consistency.jpg" src="images/projects/ECCV 2018 TemporalConsistency.mp4"></video></div><div class="pub-body"><p><b>Learning Blind Video Temporal Consistency</b> <br/>
 <a href="http://graduatestudents.ucmerced.edu/wlai24/">Wei-Sheng Lai</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
 <a href="http://www.oliverwang.info/">Oliver Wang</a>,
@@ -2052,7 +2064,7 @@ News coverage:
 <a class="pill" href="https://github.com/phoenix104104/fast_blind_video_consistency">Code</a>
 <a class="pill" href="supp/ECCV_2018_VideoConsistency_Poster.pdf">Poster</a>
 <a class="pill" href="supp/ECCV_2018_VideoConsistency_Supp.pdf">Supp</a></p><details class="tldr"><summary>TL;DR</summary><p>We make any per-frame image processing result temporally stable by training a recurrent network that takes the original and processed videos and outputs a flicker-free video in real time.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/ECCV 2018 VideoMatch.mp4"></video></div><div class="pub-body"><p><b>VideoMatch: Matching based Video Object Segmentation</b> <br/>
+<article data-wall class="pub reveal" data-tags="video-motion recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/videomatch-matching-based-video-object-segmentation.jpg" src="images/projects/ECCV 2018 VideoMatch.mp4"></video></div><div class="pub-body"><p><b>VideoMatch: Matching based Video Object Segmentation</b> <br/>
 <a href="https://sites.google.com/view/yuantinghu">Yuan-Ting Hu</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
 <a href="http://www.alexander-schwing.de/">Alexander Schwing</a> <br/>
@@ -2060,7 +2072,7 @@ News coverage:
 <a class="pill" href="https://arxiv.org/abs/1809.01123">Paper (PDF)</a>
 <a class="pill" href="https://sites.google.com/view/videomatch">Project page</a>
 <a class="pill" href="supp/ECCV_2018_VideoMatch_Poster.pdf">Poster</a></p><details class="tldr"><summary>TL;DR</summary><p>We segment objects in video by matching pixel features to those of a given template, avoiding slow test-time fine-tuning while achieving comparable accuracy at much lower computational cost.</p></details><div class="tags"><button type="button" class="tag" data-tag="video-motion">Video & Motion</button><button type="button" class="tag" data-tag="recognition-learning">Recognition & Learning</button></div></div></article>
-<article class="pub reveal" data-tags="video-motion recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" src="images/projects/ECCV 2018 ST-Prop.mp4"></video></div><div class="pub-body"><p><b>Unsupervised Video Object Segmentation using Motion Saliency-Guided Spatio-Temporal Propagation</b> <br/>
+<article class="pub reveal" data-tags="video-motion recognition-learning"><div class="pub-media"><video class="lazy-video" loop="" muted="" playsinline="" preload="none" data-poster="images/posters/unsupervised-video-object-segmentation-using-motion-saliency.jpg" src="images/projects/ECCV 2018 ST-Prop.mp4"></video></div><div class="pub-body"><p><b>Unsupervised Video Object Segmentation using Motion Saliency-Guided Spatio-Temporal Propagation</b> <br/>
 <a href="https://sites.google.com/view/yuantinghu">Yuan-Ting Hu</a>,
 <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
 <a href="http://www.alexander-schwing.de/">Alexander Schwing</a> <br/>
@@ -2537,12 +2549,6 @@ and <a href="http://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a> <br/>
   }, { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
 
-  // Fade-in on scroll
-  var rev = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".reveal").forEach(function (el) { rev.observe(el); });
-
   // Videos load and play only while on screen (the page has dozens)
   var vids = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -2552,6 +2558,11 @@ and <a href="http://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a> <br/>
     });
   }, { rootMargin: "200px 0px" });
   document.querySelectorAll("video.lazy-video").forEach(function (v) { vids.observe(v); });
+  // their still frames load a little earlier, so cards are never blank
+  var stills = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; stills.unobserve(e.target); } });
+  }, { rootMargin: "1200px 0px" });
+  document.querySelectorAll("video[data-poster]").forEach(function (v) { stills.observe(v); });
 
   // YouTube: swap the thumbnail button for the real player on click
   document.addEventListener("click", function (ev) {
@@ -2576,7 +2587,13 @@ and <a href="http://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a> <br/>
   var input = document.getElementById("pub-search");
   var empty = document.createElement("p");
   empty.className = "empty"; empty.textContent = "No publications match your search.";
-  document.querySelector(".pubs").after(empty);
+  // The list opens with the newest 24; "Show all", a search, a tag or a jump from the hero wall reveals the rest
+  var list = document.querySelector(".pubs"), expanded = false;
+  var more = document.createElement("div");
+  more.className = "pubs-more";
+  more.innerHTML = '<button type="button" class="btn">Show all ' + pubs.length + " papers</button>";
+  more.firstChild.addEventListener("click", function () { expanded = true; filter(); });
+  list.after(more, empty);
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function highlight(el, re) {
     var test = new RegExp(re.source, "i"), walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
@@ -2603,6 +2620,7 @@ and <a href="http://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a> <br/>
       if (ok) { shown++; p.classList.add("in"); if (re) highlight(bodies[i], re); }
     });
     count.textContent = terms.length || tag ? shown + " of " + pubs.length : pubs.length + " papers";
+    list.classList.toggle("capped", !expanded && !terms.length && !tag);
     document.querySelectorAll("#pubs button.tag").forEach(function (b) { b.classList.toggle("active", b.dataset.tag === tag); });
     empty.style.display = shown ? "none" : "block";
   }
@@ -2623,6 +2641,39 @@ and <a href="http://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a> <br/>
   var timer;
   input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(filter, 120); });
   filter();
+
+  // Hero wall: a random 12 papers per visit, favouring recent ones; a tile plays its video while hovered and jumps to its paper when clicked
+  // newer papers are more likely: the list is newest-first, and a paper's weight falls with its rank (newest 1, oldest ~1/7)
+  var pool = Array.prototype.slice.call(document.querySelectorAll(".pub[data-wall]")).map(function (c, k) { return { card: c, w: 1 / (1 + 0.3 * k) }; });
+  function draw() {
+    var r = Math.random() * pool.reduce(function (s, p) { return s + p.w; }, 0), i = 0;
+    while (i < pool.length - 1 && (r -= pool[i].w) > 0) i++;
+    return (pool.splice(i, 1)[0] || {}).card;
+  }
+  document.querySelectorAll(".wall .tile").forEach(function (t) {
+    var card = draw(), v;
+    if (!card) return t.remove();
+    var src = card.querySelector("video"), title = card.querySelector("b").textContent;
+    var venue = card.querySelector("i").textContent.match(/\(([A-Za-z]+)\),? (\d{4})/);
+    var img = new Image(); img.alt = ""; img.src = src.dataset.poster;
+    var cap = document.createElement("span"); cap.className = "cap";
+    cap.innerHTML = "<b></b>" + (venue ? venue[1] + " " + venue[2] : "");
+    cap.firstChild.textContent = title.length > 48 ? title.split(":")[0] : title;
+    t.append(img, cap);
+    t.addEventListener("mouseenter", function () {
+      v = document.createElement("video");
+      v.muted = v.loop = v.playsInline = true; v.src = src.getAttribute("src");
+      t.insertBefore(v, cap);
+      var p = v.play(); if (p) p.catch(function () {});
+    });
+    t.addEventListener("mouseleave", function () { if (v) { v.remove(); v = null; } });
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      expanded = true; tag = ""; input.value = ""; filter();
+      card.scrollIntoView({ block: "center" });
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    });
+  });
 
   // "Show all" on long timelines
   document.querySelectorAll(".show-more").forEach(function (btn) {
