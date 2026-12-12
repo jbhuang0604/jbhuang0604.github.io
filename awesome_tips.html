@@ -172,13 +172,20 @@ mark { background: color-mix(in srgb, #ffd54a 60%, transparent); color: inherit;
 .surprise:hover { transform: translateY(-2px); }
 .wall {
   position: absolute; z-index: 1; top: 50%; right: -6%; width: 58%; display: flex; flex-direction: column; gap: 12px;
-  transform: translate(calc(var(--mx, 0) * -18px), calc(-50% + var(--my, 0) * -12px)) rotate(-8deg);
+  transform: translate(calc(var(--mx, 0) * -14px), calc(-50% + var(--my, 0) * -10px))
+    perspective(1100px) rotateX(calc(20deg + var(--my, 0) * -6deg)) rotateY(calc(-16deg + var(--mx, 0) * 8deg)) rotateZ(-7deg);
   transition: transform .4s ease-out;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent);
 }
 .wall-row { display: flex; gap: 10px; width: max-content; animation: wall var(--dur) linear infinite; }
 .wall-row:nth-child(even) { animation-direction: reverse; }
+/* depth: "scale" is separate from the animated transform, so the drift keeps looping */
+.wall-row { transform-origin: 0 50%; }
+.wall-row:nth-child(1) { scale: .86; opacity: .6; filter: blur(.5px); }
+.wall-row:nth-child(2) { scale: .9; opacity: .78; }
+.wall-row:nth-child(4) { scale: 1.14; }
+.wall-row:nth-child(4) .pill { box-shadow: 0 10px 22px -10px hsl(var(--h) 60% 35% / .45); }
 .wall:hover .wall-row { animation-play-state: paused; }
 @keyframes wall { to { transform: translateX(-50%); } }
 .pill {
@@ -191,6 +198,7 @@ mark { background: color-mix(in srgb, #ffd54a 60%, transparent); color: inherit;
 @media (max-width: 1100px) {
   .tips-hero { flex-direction: column; align-items: stretch; padding-bottom: 28px; min-height: 0; }
   .wall { position: relative; top: auto; right: auto; width: auto; margin: 32px -56px 0; transform: none; }
+  .wall-row:nth-child(n) { scale: none; opacity: 1; filter: none; }
 }
 
 /* ---------- topic gallery: each topic's icons, name and reading progress ---------- */
@@ -198,9 +206,23 @@ mark { background: color-mix(in srgb, #ffd54a 60%, transparent); color: inherit;
 @media (max-width: 1100px) { .topics { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); } }
 .topic {
   display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: 20px; color: var(--text);
-  background: color-mix(in srgb, hsl(var(--h) 85% 55%) 14%, var(--bg)); transition: transform .2s, background .2s;
+  background: color-mix(in srgb, hsl(var(--h) 85% 55%) 14%, var(--bg)); transition: transform .18s ease-out, background .2s, box-shadow .2s;
+  position: relative; transform-style: preserve-3d;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
 }
-.topic:hover, .topic:focus-visible { text-decoration: none; transform: translateY(-3px); background: color-mix(in srgb, hsl(var(--h) 85% 55%) 26%, var(--bg)); }
+.topic:hover, .topic:focus-visible {
+  text-decoration: none; --lift: -4px; background: color-mix(in srgb, hsl(var(--h) 85% 55%) 24%, var(--bg));
+  box-shadow: 0 22px 34px -22px hsl(var(--h) 60% 35% / .55);
+}
+.topic::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .2s;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / var(--glare, .5)), transparent 62%);
+}
+[data-theme="dark"] .topic { --glare: .1; }
+.topic:hover::after { opacity: 1; }
+.topic b, .topic .meta { transition: transform .25s; }
+.topic:hover b, .topic:focus-visible b { transform: translateZ(16px); }
+.topic:hover .meta, .topic:focus-visible .meta { transform: translateZ(10px); }
 .ticon {
   box-sizing: border-box; width: 60px; height: 60px; padding: 12px; border-radius: 19px; margin-bottom: 14px; flex: none;
   background: linear-gradient(140deg in oklab, oklch(.78 .11 var(--oh)), oklch(.55 .135 calc(var(--oh) + 14)));
@@ -210,7 +232,7 @@ mark { background: color-mix(in srgb, #ffd54a 60%, transparent); color: inherit;
 .ticon .a { fill: #fff; }
 .ticon .b { fill: #fff; opacity: .5; }
 .ticon .l { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.topic:hover .ticon, .topic:focus-visible .ticon { transform: translateY(-4px) rotate(-6deg) scale(1.06); }
+.topic:hover .ticon, .topic:focus-visible .ticon { transform: translateZ(40px); }
 .section-head .ticon { width: 44px; height: 44px; padding: 9px; border-radius: 14px; margin: 0; align-self: center; }
 .topic b { font-size: 17px; letter-spacing: -0.015em; line-height: 1.25; }
 .topic .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
@@ -930,6 +952,17 @@ Unlike/in contrast to …, we …</p>
     head.style.setProperty("--h", a.style.getPropertyValue("--h"));
     head.insertAdjacentHTML("afterbegin", icon(s.id));
     a.addEventListener("click", function () { if (cat || input.value) { cat = ""; input.value = ""; filter(); } });  // its section may be filtered out
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      a.addEventListener("pointermove", function (e) {  // lean toward the cursor (mouse only)
+        if (e.pointerType !== "mouse") return;
+        var r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        a.style.setProperty("--ry", ((x - .5) * 16).toFixed(1) + "deg");
+        a.style.setProperty("--rx", ((.5 - y) * 16).toFixed(1) + "deg");
+        a.style.setProperty("--gx", (x * 100).toFixed(0) + "%");
+        a.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+      });
+      a.addEventListener("pointerleave", function () { a.style.setProperty("--rx", "0deg"); a.style.setProperty("--ry", "0deg"); });
+    }
     document.querySelector(".topics").appendChild(a);
     topics.push({ el: a, cards: cards });
   });
